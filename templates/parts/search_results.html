@@ -1,0 +1,587 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+<!-- =========================================================
+     SEO
+
+     Internal search results should not be indexed.
+     They remain crawlable so search engines can follow
+     useful links to categories and individual products.
+========================================================= -->
+
+{% block title %}
+    Search Parts{% if query %} for "{{ query }}"{% endif %} | Dumara AutoSpares
+{% endblock %}
+
+
+{% block meta_description %}
+    {% if query %}
+        Search Dumara AutoSpares for {{ query }} vehicle parts by brand, category, vehicle, condition and price.
+    {% else %}
+        Search Dumara AutoSpares for vehicle spare parts by part name, brand, category and vehicle.
+    {% endif %}
+{% endblock %}
+
+
+{% block robots %}
+    noindex, follow
+{% endblock %}
+
+
+{% block canonical %}
+    {{ request.scheme }}://{{ request.get_host }}{% url 'parts:search_results' %}
+{% endblock %}
+
+
+{% block og_title %}
+    Search Parts{% if query %} for "{{ query }}"{% endif %} | Dumara AutoSpares
+{% endblock %}
+
+
+{% block og_description %}
+    Search Dumara AutoSpares for vehicle spare parts by part name, brand, category and vehicle.
+{% endblock %}
+
+
+{% block twitter_title %}
+    Search Parts{% if query %} for "{{ query }}"{% endif %} | Dumara AutoSpares
+{% endblock %}
+
+
+{% block twitter_description %}
+    Search Dumara AutoSpares for vehicle spare parts by part name, brand, category and vehicle.
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- =========================================================
+     SEARCH HEADER
+========================================================= -->
+
+<section class="search-results-header">
+
+    <div class="container">
+
+        <div class="search-header-content">
+
+            <span class="search-label">
+                <i class="fas fa-search"></i>
+                Search Results
+            </span>
+
+
+            {% if query %}
+
+                <h1>
+                    Search results for "{{ query }}"
+                </h1>
+
+                <p>
+                    Find vehicle parts matching your search.
+                </p>
+
+            {% else %}
+
+                <h1>
+                    Search Vehicle Parts
+                </h1>
+
+                <p>
+                    Search for parts by name, part number, brand,
+                    vehicle or category.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     MAIN LAYOUT
+========================================================= -->
+
+<section class="shop-layout container">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="shop-sidebar"
+        aria-label="Search filters"
+    >
+
+
+        <!-- =================================================
+             SEARCH
+        ================================================== -->
+
+        <div class="sidebar-widget">
+
+            <h3>
+                Search Parts
+            </h3>
+
+
+            <input
+                type="text"
+                id="sidebarSearch"
+                class="sidebar-search"
+                placeholder="Search parts..."
+                value="{{ query }}"
+                aria-label="Search parts"
+                onkeyup="debouncedSearch()"
+            >
+
+        </div>
+
+
+        <!-- =================================================
+             CATEGORIES
+        ================================================== -->
+
+        <div class="sidebar-widget">
+
+            <h3>
+                Categories
+            </h3>
+
+
+            <ul class="sidebar-links">
+
+                {% for cat in categories %}
+
+                    <li>
+
+                        <a href="{% url 'parts:category' cat.slug %}">
+                            {{ cat.name }}
+                        </a>
+
+                    </li>
+
+                {% empty %}
+
+                    <li>
+                        No categories available.
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+
+        <!-- =================================================
+             PRICE
+        ================================================== -->
+
+        <div class="sidebar-widget">
+
+            <h3>
+                Price Range
+            </h3>
+
+
+            <div class="price-filter">
+
+                <input
+                    type="number"
+                    id="minPrice"
+                    placeholder="Min"
+                    min="0"
+                    inputmode="numeric"
+                    aria-label="Minimum price"
+                    oninput="searchParts()"
+                >
+
+
+                <input
+                    type="number"
+                    id="maxPrice"
+                    placeholder="Max"
+                    min="0"
+                    inputmode="numeric"
+                    aria-label="Maximum price"
+                    oninput="searchParts()"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             BRANDS
+        ================================================== -->
+
+        <div class="sidebar-widget">
+
+            <h3>
+                Brands
+            </h3>
+
+
+            <div class="sidebar-checkboxes">
+
+                {% for brand in brands %}
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            class="brand-filter"
+                            value="{{ brand.id }}"
+                            onchange="searchParts()"
+                        >
+
+                        {{ brand.name }}
+
+                    </label>
+
+                {% empty %}
+
+                    <p>
+                        No brands available.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             CONDITION
+        ================================================== -->
+
+        {% if conditions %}
+
+            <div class="sidebar-widget">
+
+                <h3>
+                    Condition
+                </h3>
+
+
+                <div class="sidebar-checkboxes">
+
+                    {% for condition in conditions %}
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                class="condition-filter"
+                                value="{{ condition }}"
+                                onchange="searchParts()"
+                            >
+
+                            {{ condition|title }}
+
+                        </label>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </aside>
+
+
+    <!-- =====================================================
+         CONTENT
+    ====================================================== -->
+
+    <main class="shop-content">
+
+
+        <!-- =================================================
+             FILTER TOOLBAR
+        ================================================== -->
+
+        <section
+            class="search-filter-toolbar"
+            aria-label="Vehicle and part filters"
+        >
+
+            <div class="toolbar-grid">
+
+
+                <!-- MAKE -->
+
+                <select
+                    id="make"
+                    aria-label="Vehicle make"
+                    onchange="loadModels(); searchParts();"
+                >
+
+                    <option value="">
+                        Make
+                    </option>
+
+                </select>
+
+
+                <!-- MODEL -->
+
+                <select
+                    id="model"
+                    aria-label="Vehicle model"
+                    onchange="loadYears(); searchParts();"
+                >
+
+                    <option value="">
+                        Model
+                    </option>
+
+                </select>
+
+
+                <!-- YEAR -->
+
+                <select
+                    id="year"
+                    aria-label="Vehicle year"
+                    onchange="loadEngines(); searchParts();"
+                >
+
+                    <option value="">
+                        Year
+                    </option>
+
+                </select>
+
+
+                <!-- ENGINE -->
+
+                <select
+                    id="engine"
+                    aria-label="Vehicle engine"
+                    onchange="searchParts();"
+                >
+
+                    <option value="">
+                        Engine
+                    </option>
+
+                </select>
+
+
+                <!-- CATEGORY -->
+
+                <select
+                    id="category"
+                    aria-label="Part category"
+                    onchange="searchParts();"
+                >
+
+                    <option value="">
+                        Category
+                    </option>
+
+                </select>
+
+
+                <!-- PART NAME -->
+
+                <input
+                    type="text"
+                    id="partName"
+                    placeholder="Part name..."
+                    aria-label="Part name"
+                    onkeyup="debouncedSearch()"
+                >
+
+            </div>
+
+
+            <!-- =================================================
+                 ORIGINAL SEARCH QUERY
+            ================================================== -->
+
+            <input
+                type="hidden"
+                id="searchQuery"
+                value="{{ query }}"
+            >
+
+        </section>
+
+
+        <!-- =================================================
+             ACTIVE FILTERS
+        ================================================== -->
+
+        <div
+            id="activeFilters"
+            class="active-filter-chips"
+            aria-live="polite"
+        ></div>
+
+
+        <!-- =================================================
+             RESULTS
+        ================================================== -->
+
+        <div
+            id="results"
+            class="grid"
+            aria-live="polite"
+            aria-busy="false"
+        ></div>
+
+
+        <!-- =================================================
+             PAGINATION
+        ================================================== -->
+
+        <div
+            id="pagination"
+            class="pagination"
+            aria-label="Search result pagination"
+        ></div>
+
+
+        <!-- =================================================
+             REQUEST PART
+        ================================================== -->
+
+        <div class="search-results-request">
+
+            <h2>
+                Can't find the part you need?
+            </h2>
+
+            <p>
+                If the part you're looking for isn't in the search
+                results, you can submit a request and provide the
+                vehicle or part details.
+            </p>
+
+            <a
+                href="{% url 'parts:request_part' %}"
+                class="search-results-request-btn"
+            >
+                <i class="fas fa-paper-plane"></i>
+                Request This Part
+            </a>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<!-- =========================================================
+     SEARCH RESULTS PAGE CSS
+
+     Scoped with search-results- prefixes where new styles
+     are introduced to avoid conflicts with existing CSS.
+========================================================= -->
+
+<style>
+
+    /* =========================================================
+       REQUEST PART
+    ========================================================== */
+
+    .search-results-request{
+        margin-top:40px;
+        margin-bottom:20px;
+        padding:30px;
+        background:#000;
+        border:1px solid rgba(212,175,55,0.25);
+        border-radius:16px;
+        text-align:center;
+    }
+
+
+    .search-results-request h2{
+        margin:0 0 10px;
+        color:#d4af37;
+        font-size:24px;
+    }
+
+
+    .search-results-request p{
+        max-width:650px;
+        margin:0 auto 20px;
+        color:#ddd;
+        line-height:1.7;
+    }
+
+
+    .search-results-request-btn{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        gap:8px;
+        padding:12px 22px;
+        background:#d4af37;
+        color:#000;
+        border-radius:8px;
+        font-weight:700;
+        text-decoration:none;
+        transition:0.25s;
+    }
+
+
+    .search-results-request-btn:hover{
+        background:#fff;
+        color:#000;
+        transform:translateY(-1px);
+    }
+
+
+    /* =========================================================
+       ACCESSIBILITY / FOCUS
+    ========================================================== */
+
+    .search-results-header a:focus-visible,
+    .search-results-request-btn:focus-visible,
+    .sidebar-links a:focus-visible,
+    .sidebar-search:focus-visible,
+    .toolbar-grid select:focus-visible,
+    .toolbar-grid input:focus-visible{
+        outline:3px solid rgba(212,175,55,0.45);
+        outline-offset:2px;
+    }
+
+
+    /* =========================================================
+       MOBILE
+    ========================================================== */
+
+    @media(max-width:768px){
+
+        .search-results-request{
+            margin-top:30px;
+            margin-bottom:30px;
+            padding:24px 18px;
+        }
+
+
+        .search-results-request h2{
+            font-size:21px;
+        }
+
+    }
+
+</style>
+
+
+{% endblock %}

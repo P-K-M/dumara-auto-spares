@@ -1,0 +1,1300 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {{ part.name }}{% if part.brand %} | {{ part.brand.name }}{% endif %} | {{ part.part_number }} | Dumara AutoSpares
+
+{% endblock %}
+
+{% block meta_description %}
+    {% if part.description %}
+        {{ part.description|striptags|truncatechars:155 }}
+    {% else %}
+        Find {{ part.name }}{% if part.brand %} from {{ part.brand.name }}{% endif %}, part number {{ part.part_number }}, at Dumara AutoSpares. Check specifications, vehicle compatibility and OE numbers.
+    {% endif %}
+{% endblock %}
+
+{% block robots %}
+    index, follow
+{% endblock %}
+
+{% block canonical %}
+    {{ request.scheme }}://{{ request.get_host }}{{ request.path }}
+{% endblock %}
+
+{% block og_type %}
+    product
+{% endblock %}
+
+{% block og_title %}
+    {{ part.name }}{% if part.brand %} | {{ part.brand.name }}{% endif %} | {{ part.part_number }}
+{% endblock %}
+
+{% block og_description %}
+    {% if part.description %}
+        {{ part.description|striptags|truncatechars:200 }}
+    {% else %}
+        {{ part.name }}{% if part.brand %} from {{ part.brand.name }}{% endif %}, part number {{ part.part_number }}. View specifications, compatible vehicles and OE numbers.
+    {% endif %}
+{% endblock %}
+
+{% block twitter_title %}
+    {{ part.name }}{% if part.brand %} | {{ part.brand.name }}{% endif %} | {{ part.part_number }}
+{% endblock %}
+
+{% block twitter_description %}
+    {% if part.description %}
+        {{ part.description|striptags|truncatechars:200 }}
+    {% else %}
+        {{ part.name }}{% if part.brand %} from {{ part.brand.name }}{% endif %}, part number {{ part.part_number }}. View specifications, compatible vehicles and OE numbers.
+    {% endif %}
+{% endblock %}
+
+
+{% block og_image_tags %}
+    {% if part.image %}
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ part.image.url }}">
+    <meta property="og:image:secure_url" content="{{ request.scheme }}://{{ request.get_host }}{{ part.image.url }}">
+    <meta property="og:image:alt" content="{{ part.name|escape }}">
+    {% endif %}
+{% endblock %}
+
+{% block twitter_card %}summary_large_image{% endblock %}
+
+{% block twitter_image_tag %}
+    {% if part.image %}
+    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ part.image.url }}">
+    <meta name="twitter:image:alt" content="{{ part.name|escape }}">
+    {% endif %}
+{% endblock %}
+
+
+{% block content %}
+
+<!-- =========================================================
+     STRUCTURED DATA
+========================================================= -->
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "{{ part.name|escapejs }}",
+    "sku": "{{ part.part_number|escapejs }}",
+    {% if part.description %}
+    "description": "{{ part.description|striptags|escapejs }}",
+    {% endif %}
+
+    {% if part.image %}
+    "image": [
+        "{{ request.scheme }}://{{ request.get_host }}{{ part.image.url }}"
+    ],
+    {% endif %}
+
+    {% if part.brand %}
+    "brand": {
+        "@type": "Brand",
+        "name": "{{ part.brand.name|escapejs }}"
+    },
+    {% endif %}
+
+    "offers": {
+        "@type": "Offer",
+        "url": "{{ request.scheme }}://{{ request.get_host }}{{ request.path }}",
+        "priceCurrency": "KES",
+        "price": "{{ part.price }}",
+        "availability": "{% if part.in_stock %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+        "itemCondition": "{% if part.condition == 'new' %}https://schema.org/NewCondition{% elif part.condition == 'used' %}https://schema.org/UsedCondition{% elif part.condition == 'refurbished' %}https://schema.org/RefurbishedCondition{% endif %}"
+    }
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'parts:home' %}"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Shop Parts",
+            "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'parts:shop' %}"
+        }
+        {% if part.category %}
+        ,
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "{{ part.category.name|escapejs }}",
+            "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'parts:category' part.category.slug %}"
+        },
+        {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "{{ part.name|escapejs }}",
+            "item": "{{ request.scheme }}://{{ request.get_host }}{{ request.path }}"
+        }
+        {% else %}
+        ,
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "{{ part.name|escapejs }}",
+            "item": "{{ request.scheme }}://{{ request.get_host }}{{ request.path }}"
+        }
+        {% endif %}
+    ]
+}
+</script>
+
+
+<!-- =========================================================
+     PAGE HEADER
+========================================================= -->
+
+<section class="part-detail-header">
+
+    <div class="container">
+
+        <!-- Breadcrumb -->
+        <nav class="part-breadcrumb" aria-label="Breadcrumb">
+
+            <a href="{% url 'parts:home' %}">
+                Home
+            </a>
+
+            <span>/</span>
+
+            <a href="{% url 'parts:shop' %}">
+                Shop Parts
+            </a>
+
+            {% if part.category %}
+                <span>/</span>
+
+                <a href="{% url 'parts:category' part.category.slug %}">
+                    {{ part.category.name }}
+                </a>
+            {% endif %}
+
+            <span>/</span>
+
+            <span class="current">
+                {{ part.name }}
+            </span>
+
+        </nav>
+
+        <!-- Page badge -->
+        <div class="part-header-badge">
+            <i class="fas fa-cogs"></i>
+            <span>Auto Parts Marketplace</span>
+        </div>
+
+        <!-- Product title -->
+        <h1 class="part-title">
+            {{ part.name }}
+        </h1>
+
+        <!-- Product information -->
+        <div class="part-subtitle">
+            <span>Part Number:</span>
+            <strong>{{ part.part_number }}</strong>
+
+            {% if part.brand %}
+                <span class="separator">•</span>
+                <span>{{ part.brand.name }}</span>
+            {% endif %}
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PRODUCT
+========================================================= -->
+
+<div class="part-detail-page">
+
+    <div class="container">
+
+
+        <div class="part-detail-card">
+
+            <div class="part-detail-grid">
+
+
+                <!-- =================================================
+                     PRODUCT IMAGE
+                ================================================== -->
+
+                <div class="part-image-card">
+
+                    <img
+                        src="{% if part.image %}{{ part.image.url }}{% else %}/static/no-image.png{% endif %}"
+                        alt="{{ part.name }}{% if part.brand %} {{ part.brand.name }}{% endif %} - Part {{ part.part_number }}"
+                    >
+
+                </div>
+
+
+                <!-- =================================================
+                     PRODUCT SUMMARY
+                ================================================== -->
+
+                <div class="part-info">
+
+                    <h2>
+                        {{ part.name }}
+                    </h2>
+
+
+                    <p class="part-number">
+
+                        <strong>
+                            Part Number:
+                        </strong>
+
+                        {{ part.part_number }}
+
+                    </p>
+
+
+                    {% if part.brand %}
+
+                        <p class="part-brand">
+
+                            <strong>
+                                Brand:
+                            </strong>
+
+                            {{ part.brand.name }}
+
+                        </p>
+
+                    {% endif %}
+
+
+                    {% if part.category %}
+
+                        <p class="part-category">
+
+                            <strong>
+                                Category:
+                            </strong>
+
+                            <a href="{% url 'parts:category' part.category.slug %}">
+                                {{ part.category.name }}
+                            </a>
+
+                        </p>
+
+                    {% endif %}
+
+
+                    {% if part.condition %}
+
+                        <p class="part-condition">
+
+                            <strong>
+                                Condition:
+                            </strong>
+
+                            {{ part.get_condition_display }}
+
+                        </p>
+
+                    {% endif %}
+
+
+                    <div class="part-price">
+                        KES {{ part.price }}
+                    </div>
+
+
+                    <!-- Stock -->
+
+                    {% if part.in_stock %}
+
+                        <div class="stock-badge">
+                            <i class="fas fa-check-circle"></i>
+                            In Stock
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- Actions -->
+
+                    <div class="part-actions">
+
+                        <button
+                            class="part-btn part-btn-primary"
+                            onclick="addToCart('{{ part.part_number }}')">
+
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="part-btn part-btn-whatsapp"
+                            onclick="orderWhatsApp('{{ part.part_number|escapejs }}', '{{part.name|escapejs }}', '{{part.price }}')">
+
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp Order
+
+                       </button>
+
+                    </div>
+
+
+
+
+
+
+                    <section class="dumara-share-panel" id="dumara-share-panel"
+                                                     data-name="{{ part.name|escape }}"
+                                                     data-number="{{ part.part_number|escape }}"
+                                                     data-url="{{ request.build_absolute_uri|escape }}" data-image-url="{% url 'parts:product_share_image' part.part_number %}"
+                                                     data-description="{% if part.description %}{{ part.description|striptags|truncatechars:160|escape }}{% else %}View product details, specifications and vehicle compatibility at Dumara.{% endif %}">
+                        <span class="dumara-share-label">Share</span>
+
+                        <div class="dumara-share-social">
+                            <button type="button" data-share="facebook" aria-label="Share on Facebook" title="Facebook">
+                                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" data-share="x" aria-label="Share on X" title="X">
+                                <span class="dumara-x-icon" aria-hidden="true">𝕏</span>
+                            </button>
+                            <button type="button" data-share="native" aria-label="Share on Instagram" title="Instagram">
+                                <i class="fab fa-instagram" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" data-share="native" aria-label="Share on TikTok" title="TikTok">
+                                <i class="fab fa-tiktok" aria-hidden="true"></i>
+                            </button>
+                        </div>
+
+                        <div class="dumara-share-image-wrap">
+                            <button type="button"
+                                    class="dumara-share-image-toggle"
+                                    data-image-toggle
+                                    aria-expanded="false"
+                                    aria-controls="dumara-share-image-menu">
+                                <i class="fas fa-images" aria-hidden="true"></i>
+                                <span>Branded image</span>
+                                <i class="fas fa-chevron-down dumara-share-chevron" aria-hidden="true"></i>
+                            </button>
+
+                            <div class="dumara-share-image-menu" id="dumara-share-image-menu" hidden>
+                                <button type="button" data-share-image="portrait">
+                                    Portrait image
+                                    <small>Instagram / Stories</small>
+                                </button>
+                                <button type="button" data-share-image="landscape">
+                                    Landscape image
+                                    <small>Facebook / X</small>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="button" class="dumara-share-copy" data-share="copy">
+                            <i class="fas fa-link" aria-hidden="true"></i>
+                            <span>Copy link</span>
+                        </button>
+
+                        <span class="dumara-share-status" aria-live="polite"></span>
+                    </section>
+                </div>
+
+            </div>
+
+
+
+        </div>
+
+        <!-- =========================================================
+             PRODUCT INFORMATION
+        ========================================================== -->
+
+        <div class="part-info-layout">
+
+
+            <div class="part-main-info">
+
+
+                <!-- =================================================
+                     DESCRIPTION
+                ================================================== -->
+
+                {% if part.description %}
+
+                    <div class="info-card">
+
+                        <div class="info-card-header">
+
+                            <div class="info-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    About This Part
+                                </h3>
+
+                                <p>
+                                    Product information.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="part-description">
+
+                            {{ part.description|linebreaks }}
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- =================================================
+                     SPECIFICATIONS
+                ================================================== -->
+
+                <div class="info-card">
+
+                    <div class="info-card-header">
+
+                        <div class="info-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Specifications
+                            </h3>
+
+                            <p>
+                                Technical information for this part.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    {% if specs %}
+
+                        <table class="spec-table">
+
+                            {% for spec in specs %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ spec.name }}
+                                    </td>
+
+                                    <td>
+                                        {{ spec.value }}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </table>
+
+                    {% else %}
+
+                        <p class="empty-text">
+                            No specifications available.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- =================================================
+                     COMPATIBLE VEHICLES
+                ================================================== -->
+
+                <div class="info-card">
+
+                    <div class="info-card-header">
+
+                        <div class="info-icon">
+                            <i class="fas fa-car-side"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Compatible Vehicles
+                            </h3>
+
+                            <p>
+                                Vehicles that this part fits.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="toggle-btn"
+                        onclick="toggleFitments()">
+
+                        <i class="fas fa-chevron-down"></i>
+                        Show Compatible Vehicles
+
+                    </button>
+
+
+                    <div
+                        id="fitmentsBox"
+                        class="fitments-box">
+
+
+                        <input
+                            type="text"
+                            class="fitment-search"
+                            placeholder="Search vehicle..."
+                            onkeyup="filterFitments(this.value)"
+                            aria-label="Search compatible vehicles"
+                        >
+
+
+                        <div class="fitment-table-wrapper">
+
+                            <table
+                                id="fitmentTable"
+                                class="fitment-table">
+
+                                <thead>
+
+                                    <tr>
+                                        <th>Make</th>
+                                        <th>Model</th>
+                                        <th>Year</th>
+                                        <th>Capacity</th>
+                                        <th>Engine</th>
+                                        <th>Model Type</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    {% for fit in fitments %}
+
+                                        <tr>
+
+                                            <td>{{ fit.vehicle.make|default:"-" }}</td>
+
+                                            <td>{{ fit.vehicle.model|default:"-" }}</td>
+
+                                            <td>{{ fit.vehicle.year_range|default:"-" }}</td>
+
+                                            <td>{{ fit.capacity|default:"-" }}</td>
+
+                                            <td>{{ fit.vehicle.engine|default:"-" }}</td>
+
+                                            <td>{{ fit.model_type|default:"-" }}</td>
+
+                                        </tr>
+
+                                    {% empty %}
+
+                                        <tr>
+
+                                            <td colspan="6" class="empty-fitments">
+                                                No compatible vehicles listed.
+                                            </td>
+
+                                        </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+                 SIDEBAR
+            ====================================================== -->
+
+            <aside class="part-sidebar">
+
+
+                <!-- =================================================
+                     OE NUMBERS
+                ================================================== -->
+
+                <div class="info-card">
+
+                    <div class="info-card-header">
+
+                        <div class="info-icon">
+                            <i class="fas fa-barcode"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                OE Numbers
+                            </h3>
+
+                            <p>
+                                Original equipment references.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    {% if oes %}
+
+                        <ul class="oe-list">
+
+                            {% for oe in oes %}
+
+                                <li>
+
+                                    <strong>
+                                        {{ oe.manufacturer }}
+                                    </strong>
+
+                                    <span>
+                                        {{ oe.oe_number }}
+                                    </span>
+
+                                </li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    {% else %}
+
+                        <p class="empty-text">
+                            No OE numbers available.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- =================================================
+                     PURCHASE INFORMATION
+                ================================================== -->
+
+                <div class="info-card">
+
+                    <div class="info-card-header">
+
+                        <div class="info-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Purchase Information
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <ul class="feature-list">
+
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            Currently available
+                        </li>
+
+
+                        {% if part.brand %}
+
+                            <li>
+                                <i class="fas fa-tag"></i>
+                                {{ part.brand.name }}
+                            </li>
+
+                        {% endif %}
+
+
+                        {% if part.condition %}
+
+                            <li>
+                                <i class="fas fa-certificate"></i>
+                                {{ part.get_condition_display }} condition
+                            </li>
+
+                        {% endif %}
+
+
+                        <li>
+                            <i class="fas fa-car"></i>
+                            Vehicle compatibility information
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- =================================================
+                     REQUEST PART
+                ================================================== -->
+
+                <div class="info-card">
+
+                    <div class="info-card-header">
+
+                        <div class="info-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Can't Find the Right Part?
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <p>
+                        If you need a different part or cannot find
+                        the part you are looking for, you can submit
+                        a part request.
+                    </p>
+
+
+                    <a
+                        href="{% url 'parts:request_part' %}"
+                        class="part-btn part-btn-primary">
+
+                        Request a Part
+
+                    </a>
+
+                </div>
+
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     FITMENT JAVASCRIPT
+========================================================= -->
+
+<script>
+
+function toggleFitments(){
+
+    const box = document.getElementById("fitmentsBox");
+    const button = document.querySelector(".toggle-btn");
+    const icon = button.querySelector("i");
+
+    if(box.classList.contains("open")){
+
+        box.classList.remove("open");
+
+        icon.classList.replace(
+            "fa-chevron-up",
+            "fa-chevron-down"
+        );
+
+        button.lastChild.textContent =
+            " Show Compatible Vehicles";
+
+    }else{
+
+        box.classList.add("open");
+
+        icon.classList.replace(
+            "fa-chevron-down",
+            "fa-chevron-up"
+        );
+
+        button.lastChild.textContent =
+            " Hide Compatible Vehicles";
+    }
+}
+
+
+function filterFitments(value){
+
+    document
+        .querySelectorAll("#fitmentTable tbody tr")
+        .forEach(row => {
+
+            row.style.display =
+                row.innerText
+                    .toLowerCase()
+                    .includes(value.toLowerCase())
+                    ? ""
+                    : "none";
+
+        });
+
+}
+
+function orderWhatsApp(partNumber, partName, price) {
+
+    const phone = "254713382050";
+
+    const message =
+`Hello Dumara,
+
+I would like to order the following product:
+
+Product: ${partName}
+Part Number: ${partNumber}
+Price: KES ${price}
+Quantity: 1
+
+Website: https://dumara.co.ke`;
+
+    const url =
+        "https://wa.me/" +
+        phone +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+
+</script>
+
+
+<style>
+/* DUMARA REFERENCE-STYLE PRODUCT SHARING TOOLBAR */
+.dumara-share-panel {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 18px 0 0;
+    padding: 7px 9px;
+    border: 1px solid #d4af37;
+    border-radius: 13px;
+    background: #090909;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+
+.dumara-share-label {
+    flex: 0 0 auto;
+    padding: 0 12px 0 7px;
+    border-right: 2px solid #d4af37;
+    color: #f5c943;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.dumara-share-social {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    padding-right: 11px;
+    border-right: 2px solid #d4af37;
+}
+
+.dumara-share-social button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    padding: 0;
+    border: 1px solid #393939;
+    border-radius: 50%;
+    background: #151515;
+    color: #fff;
+    font-size: 21px;
+    cursor: pointer;
+    transition: transform .18s ease, filter .18s ease;
+}
+
+.dumara-share-social button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.2);
+}
+
+.dumara-share-social button:nth-child(1) {
+    background: #1877f2;
+    border-color: #1877f2;
+}
+
+.dumara-share-social button:nth-child(2) {
+    background: #050505;
+    border-color: #777;
+}
+
+.dumara-share-social button:nth-child(3) {
+    background: linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+    border-color: transparent;
+}
+
+.dumara-share-social button:nth-child(4) {
+    background: #111;
+    border-color: #444;
+}
+
+.dumara-x-icon {
+    font-size: 23px;
+    line-height: 1;
+}
+
+.dumara-share-image-wrap {
+    position: relative;
+    flex: 0 0 170px;
+    width: 170px;
+    min-width: 0;
+}
+
+
+
+.dumara-share-image-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 42px;
+    padding: 7px 12px;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    background: #111;
+    color: #f5c943;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.dumara-share-chevron {
+    font-size: 11px;
+    transition: transform .18s ease;
+}
+
+.dumara-share-image-toggle[aria-expanded="true"] .dumara-share-chevron {
+    transform: rotate(180deg);
+}
+
+.dumara-share-image-menu {
+    position: absolute;
+    z-index: 100;
+    top: calc(100% + 7px);
+    left: 0;
+    width: 210px;
+    padding: 6px;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    background: #101010;
+    box-shadow: 0 10px 25px rgba(0,0,0,.35);
+}
+
+.dumara-share-image-menu[hidden] {
+    display: none;
+}
+
+.dumara-share-image-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #f5d77a;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.dumara-share-image-menu button:hover {
+    background: #292315;
+}
+
+.dumara-share-image-menu small {
+    display: block;
+    margin-top: 3px;
+    color: #aaa;
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.dumara-share-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding: 8px 15px;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    background: linear-gradient(110deg,#d4af37,#f5d77a);
+    color: #111;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.dumara-share-copy:hover {
+    background: #f5d77a;
+}
+
+.dumara-share-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media(max-width: 600px) {
+    .dumara-share-panel {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px;
+        margin-top: 14px;
+    }
+
+    .dumara-share-label {
+        padding-right: 9px;
+        font-size: 13px;
+    }
+
+    .dumara-share-social {
+        gap: 6px;
+        padding-right: 8px;
+    }
+
+    .dumara-share-social button {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+        font-size: 18px;
+    }
+
+    .dumara-share-image-wrap {
+        flex: 1 1 145px;
+    }
+
+    .dumara-share-image-toggle {
+        min-height: 38px;
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+
+    .dumara-share-copy {
+        min-height: 38px;
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+}
+
+@media(max-width: 380px) {
+    .dumara-share-panel {
+        gap: 6px;
+    }
+
+    .dumara-share-social {
+        gap: 4px;
+    }
+
+    .dumara-share-social button {
+        width: 31px;
+        height: 31px;
+        flex-basis: 31px;
+    }
+
+    .dumara-share-copy {
+        padding: 7px 8px;
+    }
+}
+</style>
+<script>
+(function(){
+ const panel=document.getElementById('dumara-share-panel');
+ if(!panel)return;
+
+ const name=panel.dataset.name, number=panel.dataset.number;
+ const url=panel.dataset.url, desc=panel.dataset.description;
+ const status=panel.querySelector('.dumara-share-status');
+ const imageMenu=panel.querySelector('.dumara-share-image-menu');
+ const imageToggle=panel.querySelector('[data-image-toggle]');
+
+ function closeImageMenu(){
+  imageMenu.hidden=true;
+  imageToggle.setAttribute('aria-expanded','false');
+ }
+
+ async function copyLink(){
+  try{
+   await navigator.clipboard.writeText(url);
+   status.textContent='Product link copied.';
+  }catch(e){
+   window.prompt('Copy this product link:',url);
+  }
+ }
+
+ async function shareImage(format){
+  closeImageMenu();
+  try{
+   const imageUrl=panel.dataset.imageUrl+'?format='+encodeURIComponent(format);
+   const response=await fetch(imageUrl);
+   if(!response.ok)throw new Error('Image generation failed');
+
+   const blob=await response.blob();
+   const filename='dumara-'+number+'-'+format+'.png';
+   const file=new File([blob],filename,{type:'image/png'});
+
+   if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+    try{
+     await navigator.share({files:[file],title:name+' | '+number,text:url});
+     status.textContent='Product image shared.';
+     return;
+    }catch(err){
+     if(err.name==='AbortError')return;
+    }
+   }
+
+   const objectUrl=URL.createObjectURL(blob);
+   const link=document.createElement('a');
+   link.href=objectUrl;
+   link.download=filename;
+   document.body.appendChild(link);
+   link.click();
+   link.remove();
+   setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);
+   status.textContent='Image downloaded. Attach it to your social post and include the product link.';
+  }catch(err){
+   status.textContent='Could not create the image. Please try again.';
+  }
+ }
+
+ panel.addEventListener('click',async function(e){
+  const toggle=e.target.closest('[data-image-toggle]');
+  if(toggle){
+   const opening=imageMenu.hidden;
+   imageMenu.hidden=!opening;
+   imageToggle.setAttribute('aria-expanded',String(opening));
+   return;
+  }
+
+  const imageButton=e.target.closest('button[data-share-image]');
+  if(imageButton){
+   await shareImage(imageButton.dataset.shareImage);
+   return;
+  }
+
+  const b=e.target.closest('button[data-share]');
+  if(!b)return;
+
+  if(b.dataset.share==='copy'){
+   await copyLink();
+   return;
+  }
+
+  if(b.dataset.share==='facebook'){
+   window.open(
+    'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),
+    '_blank','noopener,noreferrer'
+   );
+   return;
+  }
+
+  if(b.dataset.share==='x'){
+   window.open(
+    'https://twitter.com/intent/tweet?text='+
+    encodeURIComponent(name+' | '+number+' - '+desc)+
+    '&url='+encodeURIComponent(url),
+    '_blank','noopener,noreferrer'
+   );
+   return;
+  }
+
+  if(b.dataset.share==='native'){
+   if(navigator.share){
+    try{
+     await navigator.share({title:name+' | '+number,text:desc,url:url});
+    }catch(err){
+     if(err.name!=='AbortError')
+      status.textContent='Sharing unavailable. Please copy the link.';
+    }
+   }else{
+    await copyLink();
+    status.textContent='Use the copied link in your Instagram or TikTok post.';
+   }
+  }
+ });
+
+ document.addEventListener('click',function(e){
+  if(!panel.contains(e.target))closeImageMenu();
+ });
+
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')closeImageMenu();
+ });
+})();
+</script>
+
+{% endblock %}

@@ -1,0 +1,419 @@
+```html
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="wishlist-page">
+
+    <div class="container">
+
+        <!-- ==========================================
+                     PAGE HEADER
+        =========================================== -->
+
+        <div class="dashboard-header">
+
+            <div class="dashboard-header-content">
+
+                <div class="dashboard-header-text">
+
+                    <span class="dashboard-badge">
+
+                        <i class="fas fa-heart"></i>
+
+                        My Wishlist
+
+                    </span>
+
+                    <h1>
+
+                        My <span>Wishlist</span>
+
+                    </h1>
+
+                    <p>
+
+                        Keep track of your favourite spare parts and purchase
+                        them whenever you're ready.
+
+                    </p>
+
+                </div>
+
+                <div class="dashboard-header-actions">
+
+                    <a
+                        href="{% url 'parts:shop' %}"
+                        class="wishlist-btn wishlist-btn-secondary"
+                    >
+
+                        <i class="fas fa-arrow-left"></i>
+
+                        Continue Shopping
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+                     PAGE CONTENT
+        =========================================== -->
+
+        {% if wishlist_items %}
+
+            <div class="wishlist-layout">
+
+                <!-- ======================================
+                            WISHLIST ITEMS
+                ======================================= -->
+
+                <main class="wishlist-main">
+
+                    <div class="wishlist-items-card">
+
+                        <!-- CARD HEADER -->
+
+                        <div class="wishlist-card-title">
+
+                            <div class="wishlist-title-icon">
+
+                                <i class="fas fa-heart"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h2>
+
+                                    Saved Parts
+
+                                </h2>
+
+                                <p>
+
+                                    Your favourite spare parts
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PRODUCT LIST -->
+
+                        <div class="wishlist-items">
+
+                            {% for item in wishlist_items %}
+
+                                <article class="wishlist-product-card">
+
+                                    <!-- PRODUCT IMAGE -->
+
+                                    <div class="wishlist-product-image">
+
+                                        {% if item.part.image %}
+
+                                            <img
+                                                src="{{ item.part.image.url }}"
+                                                alt="{{ item.part.name }}"
+                                            >
+
+                                        {% else %}
+
+                                            <div class="wishlist-image-placeholder">
+
+                                                <i class="fas fa-image"></i>
+
+                                            </div>
+
+                                        {% endif %}
+
+                                    </div>
+
+
+                                    <!-- PRODUCT INFORMATION -->
+
+                                    <div class="wishlist-product-content">
+
+                                        <h3>
+
+                                            {{ item.part.name }}
+
+                                        </h3>
+
+                                        <p class="wishlist-part-number">
+
+                                            Part No:
+
+                                            <strong>
+                                                {{ item.part.part_number }}
+                                            </strong>
+
+                                        </p>
+
+                                        {% if item.part.brand %}
+
+                                            <p class="wishlist-brand">
+
+                                                <span>Brand:</span>
+
+                                                {{ item.part.brand.name }}
+
+                                            </p>
+
+                                        {% endif %}
+
+                                        <div class="wishlist-product-price">
+
+                                            KES {{ item.part.price }}
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- ACTIONS -->
+
+                                    <div class="wishlist-product-actions">
+
+                                        <a
+                                            href="{% url 'parts:part_detail' item.part.part_number %}"
+                                            class="wishlist-action-btn"
+                                        >
+
+                                            <i class="fas fa-eye"></i>
+
+                                            View Product
+
+                                        </a>
+
+
+                                        <button
+                                            type="button"
+                                            class="wishlist-action-btn wishlist-cart-btn"
+                                            data-part="{{ item.part.part_number }}"
+                                        >
+
+                                            <i class="fas fa-cart-plus"></i>
+
+                                            Move to Cart
+
+                                        </button>
+
+
+                                        <button
+                                            type="button"
+                                            class="wishlist-action-btn wishlist-remove-btn"
+                                            data-id="{{ item.id }}"
+                                        >
+
+                                            <i class="fas fa-trash"></i>
+
+                                            Remove
+
+                                        </button>
+
+                                    </div>
+
+                                </article>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                </main>
+
+
+                <!-- ======================================
+                            SIDEBAR
+                ======================================= -->
+
+                <aside class="wishlist-sidebar">
+
+                    <!-- ==================================
+                            WISHLIST INFORMATION
+                    =================================== -->
+
+                    <div class="wishlist-sidebar-card">
+
+                        <div class="wishlist-sidebar-icon">
+
+                            <i class="fas fa-heart"></i>
+
+                        </div>
+
+                        <h3>
+
+                            Your Wishlist
+
+                        </h3>
+
+                        <p>
+
+                            Keep parts you are interested in here until
+                            you're ready to purchase them.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- ==================================
+                            QUICK ACTION
+                    =================================== -->
+
+                    <div class="wishlist-sidebar-card">
+
+                        <div class="wishlist-sidebar-icon">
+
+                            <i class="fas fa-shopping-cart"></i>
+
+                        </div>
+
+                        <h3>
+
+                            Ready to Buy?
+
+                        </h3>
+
+                        <p>
+
+                            Move a saved part to your cart whenever you're
+                            ready to place your order.
+
+                        </p>
+
+                        <a
+                            href="{% url 'parts:shop' %}"
+                            class="wishlist-sidebar-btn"
+                        >
+
+                            <i class="fas fa-shopping-bag"></i>
+
+                            Browse More Parts
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- ==================================
+                            WISHLIST BENEFITS
+                    =================================== -->
+
+                    <div class="wishlist-sidebar-card">
+
+                        <div class="wishlist-sidebar-icon">
+
+                            <i class="fas fa-lightbulb"></i>
+
+                        </div>
+
+                        <h3>
+
+                            Helpful Tip
+
+                        </h3>
+
+                        <ul class="wishlist-feature-list">
+
+                            <li>
+
+                                <i class="fas fa-check-circle"></i>
+
+                                Save parts you're considering
+
+                            </li>
+
+                            <li>
+
+                                <i class="fas fa-check-circle"></i>
+
+                                Compare before purchasing
+
+                            </li>
+
+                            <li>
+
+                                <i class="fas fa-check-circle"></i>
+
+                                Move parts to your cart easily
+
+                            </li>
+
+                            <li>
+
+                                <i class="fas fa-check-circle"></i>
+
+                                Remove parts whenever you want
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        {% else %}
+
+            <!-- ==========================================
+                         EMPTY WISHLIST
+            =========================================== -->
+
+            <div class="wishlist-empty-layout">
+
+                <div class="wishlist-empty-card">
+
+                    <div class="wishlist-empty-icon">
+
+                        <i class="fas fa-heart"></i>
+
+                    </div>
+
+                    <h2>
+
+                        Your Wishlist is Empty
+
+                    </h2>
+
+                    <p>
+
+                        Save your favourite spare parts and they'll be waiting
+                        for you whenever you return.
+
+                    </p>
+
+                    <a
+                        href="{% url 'parts:shop' %}"
+                        class="wishlist-btn"
+                    >
+
+                        <i class="fas fa-shopping-cart"></i>
+
+                        Browse Parts
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
+```

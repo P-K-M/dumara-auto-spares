@@ -1,0 +1,333 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="checkout-page">
+
+    <!-- ======================================================
+                        PAGE HEADER
+    ======================================================= -->
+
+    <div class="checkout-header">
+
+        <h1>Terms & Conditions</h1>
+
+        <p>
+
+            These Terms & Conditions govern your use of the Dumara Auto
+            Spares website and the purchase of our products and services.
+            By using our website, you agree to these terms.
+
+        </p>
+
+    </div>
+
+    <!-- ======================================================
+                        ACCEPTANCE
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>Acceptance of Terms</h2>
+
+        </div>
+
+        <p>
+
+            By accessing or using this website, placing an order, or
+            submitting a parts request, you acknowledge that you have read,
+            understood and agree to be bound by these Terms & Conditions.
+
+        </p>
+
+    </section>
+
+    <!-- ======================================================
+                        PRODUCTS
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>Products & Availability</h2>
+
+        </div>
+
+        <ul class="policy-list">
+
+            <li>All products are subject to availability.</li>
+
+            <li>Product images are provided for illustration purposes only.</li>
+
+            <li>Specifications may vary depending on the manufacturer.</li>
+
+            <li>We reserve the right to discontinue products without prior notice.</li>
+
+            <li>Prices may change without notice.</li>
+
+        </ul>
+
+    </section>
+
+    <!-- ======================================================
+                        ORDERS
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>Orders</h2>
+
+        </div>
+
+        <p>
+
+            Orders are only confirmed after payment has been verified or
+            where alternative arrangements have been agreed upon.
+
+        </p>
+
+        <p>
+
+            We reserve the right to decline or cancel an order if pricing,
+            stock availability or product information is found to be
+            incorrect.
+
+        </p>
+
+    </section>
+
+    <!-- ======================================================
+                        CUSTOMER RESPONSIBILITIES
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>Customer Responsibilities</h2>
+
+        </div>
+
+        <ul class="policy-list">
+
+            <li>Provide accurate vehicle details.</li>
+
+            <li>Confirm part compatibility before installation.</li>
+
+            <li>Inspect deliveries upon receipt.</li>
+
+            <li>Ensure qualified installation where required.</li>
+
+            <li>Provide accurate contact and delivery information.</li>
+
+        </ul>
+
+    </section>
+
+    <!-- ======================================================
+                        PAYMENTS
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>Payments</h2>
+
+        </div>
+
+        <div class="policy-highlight">
+
+            <h3>Secure Payments</h3>
+
+            <p>
+
+                Payments must be completed using our approved payment
+                methods before goods are released unless otherwise agreed.
+
+            </p>
+
+            <p>
+
+                All transactions are processed through trusted payment
+                providers.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ======================================================
+                        DELIVERY
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>Delivery</h2>
+
+        </div>
+
+        <ul class="policy-list">
+
+            <li>Estimated delivery times are provided as guidance only.</li>
+
+            <li>Delivery delays may occur due to supplier or courier issues.</li>
+
+            <li>Risk transfers once the goods have been delivered.</li>
+
+            <li>Please inspect your order immediately upon delivery.</li>
+
+        </ul>
+
+    </section>
+
+    <!-- ======================================================
+                        WARRANTIES
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>Warranty</h2>
+
+        </div>
+
+        <p>
+
+            Manufacturer warranties apply where provided. Warranty claims
+            are subject to inspection and the manufacturer's terms.
+
+        </p>
+
+        <p>
+
+            Damage resulting from incorrect installation, misuse,
+            modification or normal wear and tear is not covered.
+
+        </p>
+
+    </section>
+
+    <!-- ======================================================
+                        LIABILITY
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>Limitation of Liability</h2>
+
+        </div>
+
+        <p>
+
+            Dumara Auto Spares shall not be liable for indirect,
+            consequential or incidental losses arising from the use of our
+            products or website, except where required by applicable law.
+
+        </p>
+
+    </section>
+
+    <!-- ======================================================
+                        INTELLECTUAL PROPERTY
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>Intellectual Property</h2>
+
+        </div>
+
+        <p>
+
+            All website content, including text, graphics, logos and images,
+            is the property of Dumara Auto Spares or its licensors and may
+            not be copied or reproduced without written permission.
+
+        </p>
+
+    </section>
+
+    <!-- ======================================================
+                        CHANGES
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>Changes to These Terms</h2>
+
+        </div>
+
+        <p>
+
+            We may update these Terms & Conditions from time to time.
+            Updated versions will be published on this page together with
+            the latest revision date.
+
+        </p>
+
+    </section>
+
+    <!-- ======================================================
+                        CONTACT
+    ======================================================= -->
+
+    <section class="request-part-section">
+
+        <div class="request-part-content">
+
+            <h2>
+
+                Questions About These Terms?
+
+            </h2>
+
+            <p>
+
+                If you have any questions regarding these Terms &
+                Conditions, please contact our customer support team.
+
+            </p>
+
+            <div class="request-buttons">
+
+                <a
+                    href="{% url 'parts:contact' %}"
+                    class="shop-btn">
+
+                    Contact Us
+
+                </a>
+
+                <a
+                    href="{% url 'parts:faqs' %}"
+                    class="request-outline-btn">
+
+                    View FAQs
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

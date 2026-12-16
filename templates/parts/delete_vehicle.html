@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <h1>Delete Vehicle</h1>
+
+        <p>
+
+            Are you sure you want to remove this vehicle
+            from your garage?
+
+        </p>
+
+        <div class="vehicle-summary">
+
+            <strong>
+
+                {{ vehicle.make }}
+                {{ vehicle.model }}
+
+            </strong>
+
+            <br>
+
+            {{ vehicle.year }}
+
+            {% if vehicle.engine %}
+
+                • {{ vehicle.engine }}
+
+            {% endif %}
+
+        </div>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="dashboard-actions">
+
+                <button
+                    type="submit"
+                    class="checkout-btn danger-btn"
+                >
+                    Delete Vehicle
+                </button>
+
+                <a
+                    href="{% url 'parts:garage' %}"
+                    class="dashboard-action-btn"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

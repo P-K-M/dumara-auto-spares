@@ -1,0 +1,446 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<!-- =====================================
+                HERO
+===================================== -->
+
+<section class="vehicle-hero">
+
+    <div class="container">
+
+        <div class="vehicle-hero-content">
+
+            <h1>
+                Find Parts For Your Vehicle
+            </h1>
+
+            <p>
+                Select your vehicle details and instantly browse compatible
+                genuine and aftermarket parts.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+          VEHICLE FINDER
+===================================== -->
+
+<section class="vehicle-finder-section">
+
+    <div class="container">
+
+        <div class="vehicle-finder-card">
+
+            <h2>
+                Shop By Vehicle
+            </h2>
+
+            <p>
+                Choose your vehicle below to find matching parts.
+            </p>
+
+            <div class="vehicle-grid">
+
+                <select id="make" onchange="loadModels()">
+                    <option value="">
+                        Select Make
+                    </option>
+                </select>
+
+                <select id="model" onchange="loadYears()">
+                    <option value="">
+                        Select Model
+                    </option>
+                </select>
+
+                <select id="year" onchange="loadEngines()">
+                    <option value="">
+                        Select Year
+                    </option>
+                </select>
+
+                <select id="engine">
+                    <option value="">
+                        Select Engine
+                    </option>
+                </select>
+
+            </div>
+
+            <div class="vehicle-action">
+
+                <button
+                    type="button"
+                    class="find-parts-btn"
+                    onclick="goToVehicleParts()"
+                >
+                    Find Parts
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+          POPULAR BRANDS
+===================================== -->
+
+<section class="vehicle-brands-section">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2>Popular Vehicle Brands</h2>
+
+            <p>
+                Quickly browse parts by your vehicle manufacturer.
+            </p>
+
+        </div>
+
+        <div class="brand-grid">
+
+            <a href="{% url 'parts:shop' %}?make=Toyota" class="brand-card">
+                Toyota
+            </a>
+
+            <a href="{% url 'parts:shop' %}?make=Nissan" class="brand-card">
+                Nissan
+            </a>
+
+            <a href="{% url 'parts:shop' %}?make=Mazda" class="brand-card">
+                Mazda
+            </a>
+
+            <a href="{% url 'parts:shop' %}?make=Honda" class="brand-card">
+                Honda
+            </a>
+
+            <a href="{% url 'parts:shop' %}?make=Subaru" class="brand-card">
+                Subaru
+            </a>
+
+            <a href="{% url 'parts:shop' %}?make=BMW" class="brand-card">
+                BMW
+            </a>
+
+            <a href="{% url 'parts:shop' %}?make=Mercedes" class="brand-card">
+                Mercedes
+            </a>
+
+            <a href="{% url 'parts:shop' %}?make=Volkswagen" class="brand-card">
+                Volkswagen
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+          SHOP BY CATEGORY
+===================================== -->
+
+<section class="vehicle-categories-section">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2>Shop By Category</h2>
+
+            <p>
+                Browse popular automotive part categories.
+            </p>
+
+        </div>
+
+        <div class="category-grid">
+
+            {% for category in categories %}
+
+            <a
+                href="{% url 'parts:category' category.slug %}"
+                class="category-card"
+            >
+                {{ category.name }}
+            </a>
+
+            {% empty %}
+
+            <div class="category-card">
+                Categories Coming Soon
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+            WHY CHOOSE US
+===================================== -->
+
+<section class="why-us-section">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2>Why Choose Us</h2>
+
+        </div>
+
+        <div class="benefits-grid">
+
+            <div class="benefit-card">
+
+                <span>✓</span>
+
+                <h3>Genuine Parts</h3>
+
+                <p>
+                    Quality OEM and aftermarket auto parts.
+                </p>
+
+            </div>
+
+            <div class="benefit-card">
+
+                <span>✓</span>
+
+                <h3>Nationwide Delivery</h3>
+
+                <p>
+                    Fast shipping across Kenya.
+                </p>
+
+            </div>
+
+            <div class="benefit-card">
+
+                <span>✓</span>
+
+                <h3>Secure Payments</h3>
+
+                <p>
+                    Convenient and secure checkout.
+                </p>
+
+            </div>
+
+            <div class="benefit-card">
+
+                <span>✓</span>
+
+                <h3>Expert Support</h3>
+
+                <p>
+                    Help choosing the right part.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+               STYLES
+===================================== -->
+
+<style>
+
+.vehicle-hero{
+    background:linear-gradient(
+        135deg,
+        #000,
+        #111
+    );
+    padding:90px 20px;
+    text-align:center;
+}
+
+.vehicle-hero-content h1{
+    color:#fff;
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.vehicle-hero-content p{
+    color:#ddd;
+    max-width:700px;
+    margin:auto;
+    font-size:18px;
+}
+
+.vehicle-finder-section{
+    margin-top:-50px;
+    margin-bottom:60px;
+}
+
+.vehicle-finder-card{
+    background:#fff;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.10);
+    text-align:center;
+}
+
+.vehicle-finder-card h2{
+    margin-bottom:10px;
+}
+
+.vehicle-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-top:25px;
+}
+
+.vehicle-grid select{
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.vehicle-action{
+    margin-top:25px;
+}
+
+.find-parts-btn{
+    background:#d4af37;
+    color:#000;
+    border:none;
+    padding:15px 40px;
+    border-radius:12px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.find-parts-btn:hover{
+    transform:translateY(-2px);
+}
+
+.section-header{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.brand-grid,
+.category-grid,
+.benefits-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.brand-card,
+.category-card{
+    background:#fff;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    border:1px solid rgba(212,175,55,0.15);
+    font-weight:600;
+    transition:0.3s;
+}
+
+.brand-card:hover,
+.category-card:hover{
+    transform:translateY(-5px);
+    border-color:#d4af37;
+}
+
+.vehicle-brands-section,
+.vehicle-categories-section,
+.why-us-section{
+    padding:60px 0;
+}
+
+.benefit-card{
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.05);
+}
+
+.benefit-card span{
+    font-size:32px;
+    color:#d4af37;
+}
+
+.benefit-card h3{
+    margin:15px 0 10px;
+}
+
+@media(max-width:992px){
+
+    .vehicle-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+
+@media(max-width:576px){
+
+    .vehicle-grid{
+        grid-template-columns:1fr;
+    }
+
+    .vehicle-hero-content h1{
+        font-size:34px;
+    }
+
+}
+
+</style>
+
+<!-- =====================================
+            SCRIPT
+===================================== -->
+
+<script>
+
+function goToVehicleParts(){
+
+    const make = document.getElementById('make').value;
+    const model = document.getElementById('model').value;
+    const year = document.getElementById('year').value;
+    const engine = document.getElementById('engine').value;
+
+    const params = new URLSearchParams();
+
+    if(make) params.append('make', make);
+    if(model) params.append('model', model);
+    if(year) params.append('year', year);
+    if(engine) params.append('engine', engine);
+
+    window.location.href =
+        "{% url 'parts:shop' %}?" + params.toString();
+}
+
+</script>
+
+{% endblock %}

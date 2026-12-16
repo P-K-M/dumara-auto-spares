@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="cart-page">
+
+    <div class="premium-page-header">
+
+        <div class="premium-header-content">
+
+            <div class="premium-header-text">
+
+                <span class="premium-badge">
+
+                    <i class="fas fa-shopping-cart"></i>
+
+                    Shopping Cart
+
+                </span>
+
+                <h1>Your <span>Cart</span></h1>
+
+                <p>
+                    Review your selected parts before proceeding to secure checkout.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% if items %}
+
+    <div class="cart-wrapper">
+
+        <div class="cart-items">
+
+            {% for item in items %}
+
+            <div class="cart-card"
+                 data-cart-item="{{ item.part.part_number }}">
+
+                <div class="cart-image">
+
+                    <img src="{% if item.part.image %}{{ item.part.image.url }}{% else %}/static/no-image.png{% endif %}"
+                         alt="{{ item.part.name }}">
+                </div>
+
+                <div class="cart-details">
+
+                    <h3>{{ item.part.name }}</h3>
+
+                    <p>
+                        <strong>Part No:</strong>
+                        {{ item.part.part_number }}
+                    </p>
+
+                    <div class="qty-controls">
+
+                        <button onclick="updateQty('{{ item.part.part_number }}', -1)">
+                            −
+                        </button>
+
+                        <span>{{ item.qty }}</span>
+
+                        <button onclick="updateQty('{{ item.part.part_number }}', 1)">
+                            +
+                        </button>
+
+                    </div>
+
+                    <button
+                        class="remove-btn"
+                        onclick="removeFromCart('{{ item.part.part_number }}')">
+
+                        Remove
+
+                    </button>
+
+                </div>
+
+                <div class="cart-price">
+
+                    KES {{ item.subtotal }}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="cart-summary">
+
+            <h3>Order Summary</h3>
+
+            <div class="summary-total">
+                KES {{ total }}
+            </div>
+
+            <button onclick="clearCart()" class="clear-cart-btn">
+                Clear Cart
+            </button>
+
+            <a href="/checkout/" class="checkout-btn">
+                Proceed to Checkout →
+            </a>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-cart-card">
+
+        <div class="empty-icon">
+            🛒
+        </div>
+
+        <h3>Your Cart Is Empty</h3>
+
+        <p>
+            Browse our collection of genuine
+            auto spare parts and accessories.
+        </p>
+
+        <a href="{% url 'parts:shop' %}"
+                   class="shop-btn">
+            Start Shopping
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

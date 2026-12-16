@@ -1,0 +1,50 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Django databases and logs
+*.sqlite3
+*.sqlite3-*
+*.log
+
+# User uploads and generated files
+media/
+staticfiles/
+tmp/
+backups/
+
+# IDE
+.idea/
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Development backups
+*.bak
+*.save
+*.backup*
+*.before*
+
+# Archives
+*.zip
+
+# Private catalogue data - review before publishing
+/data/
+
+# Database backup directory
+/db_backup_2026-11-03.sqlite3/

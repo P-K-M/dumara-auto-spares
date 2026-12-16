@@ -1,0 +1,291 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="payment-status-page">
+
+    <div class="status-card">
+
+        <!-- ===================================== -->
+        <!-- HEADER -->
+        <!-- ===================================== -->
+
+        <div class="status-header">
+
+            <h1>Verify Payment</h1>
+
+            <p>
+                Enter your M-Pesa transaction code to
+                verify your payment and link it to your order.
+            </p>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- FORM -->
+        <!-- ===================================== -->
+
+        <form method="POST" class="status-form">
+
+            {% csrf_token %}
+
+            <label for="reference">
+                Invoice Number or M-Pesa Transaction Code
+            </label>
+
+            <input
+                id="reference"
+                type="text"
+                name="reference"
+                class="form-control"
+                placeholder="e.g. INV-2026-00125 or QWE123XYZ"
+                required
+            >
+
+            <button
+                type="submit"
+                class="verify-btn">
+
+                Check Payment Status
+
+            </button>
+
+        </form>
+
+        <!-- ===================================== -->
+        <!-- ERROR MESSAGE -->
+        <!-- ===================================== -->
+
+        {% if error %}
+
+        <div class="error-box">
+
+            {{ error }}
+
+        </div>
+
+        {% endif %}
+
+        <!-- ===================================== -->
+        <!-- TRANSACTION FOUND -->
+        <!-- ===================================== -->
+
+        {% if transaction %}
+
+        <div class="payment-result">
+
+            <div class="success-box">
+
+                <div class="success-header">
+
+                    <span class="success-icon">
+                        ✓
+                    </span>
+
+                    <h2>
+                        Transaction Found
+                    </h2>
+
+                </div>
+
+                <!-- ===================================== -->
+                <!-- PAYMENT DETAILS -->
+                <!-- ===================================== -->
+
+                <div class="result-grid">
+
+                    <div class="result-row">
+
+                        <strong>
+                            Transaction Code
+                        </strong>
+
+                        <span>
+                            {{ transaction.code }}
+                        </span>
+
+                    </div>
+
+                    <div class="result-row">
+
+                        <strong>
+                            Amount
+                        </strong>
+
+                        <span>
+                            KES {{ transaction.amount }}
+                        </span>
+
+                    </div>
+
+                    <div class="result-row">
+
+                        <strong>
+                            Phone Number
+                        </strong>
+
+                        <span>
+                            {{ transaction.phone }}
+                        </span>
+
+                    </div>
+
+                    <div class="result-row">
+
+                        <strong>
+                            Status
+                        </strong>
+
+                        <span class="status-badge
+                            {% if transaction.status == 'SUCCESS' %}
+                                success
+                            {% elif transaction.status == 'PENDING' %}
+                                pending
+                            {% else %}
+                                failed
+                            {% endif %}
+                        ">
+                            {{ transaction.status }}
+                        </span>
+
+                    </div>
+
+                    <div class="result-row">
+
+                        <strong>
+                            Payment Date
+                        </strong>
+
+                        <span>
+                            {{ transaction.created_at }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- ===================================== -->
+                <!-- ORDER DETAILS -->
+                <!-- ===================================== -->
+
+                {% if order %}
+
+                <hr>
+
+                <h3>
+                    Linked Order
+                </h3>
+
+                <div class="result-grid">
+
+                    <div class="result-row">
+
+                        <strong>
+                            Invoice Number
+                        </strong>
+
+                        <span>
+                            {{ order.invoice_number }}
+                        </span>
+
+                    </div>
+
+                    <div class="result-row">
+
+                        <strong>
+                            Customer
+                        </strong>
+
+                        <span>
+                            {{ order.customer_name }}
+                        </span>
+
+                    </div>
+
+                    <div class="result-row">
+
+                        <strong>
+                            Order Total
+                        </strong>
+
+                        <span>
+                            KES {{ order.total }}
+                        </span>
+
+                    </div>
+
+                    <div class="result-row">
+
+                        <strong>
+                            Payment Method
+                        </strong>
+
+                        <span>
+                            {{ order.payment_method }}
+                        </span>
+
+                    </div>
+
+                    <div class="result-row">
+
+                        <strong>
+                            Payment Status
+                        </strong>
+
+                        <span>
+                            {{ order.payment_status }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+                <!-- ===================================== -->
+                <!-- ACTION BUTTONS -->
+                <!-- ===================================== -->
+
+                <div class="payment-actions">
+
+                    {% if order %}
+
+                    <a
+                        href="{% url 'track_order' %}?invoice={{ order.invoice_number }}"
+                        class="action-btn secondary-btn">
+
+                        Track Order
+
+                    </a>
+
+                    <a
+                        href="{% url 'invoice_pdf' order.invoice_number %}"
+                        class="action-btn invoice-btn">
+
+                        Download Invoice
+
+                    </a>
+
+                    <a
+                        href="{% url 'order_complete' order.invoice_number %}"
+                        class="action-btn primary-btn">
+
+                        Complete Order
+
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

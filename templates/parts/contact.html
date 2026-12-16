@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="checkout-page">
+
+    <!-- HEADER -->
+
+    <div class="contact-header">
+
+        <h1>Contact Us</h1>
+
+        <p>
+            We're here to help with parts enquiries,
+            orders, fitment bookings and customer support.
+        </p>
+
+    </div>
+
+    <div class="checkout-layout">
+
+        <!-- LEFT COLUMN -->
+
+        <div class="checkout-main">
+
+            <div class="checkout-card">
+
+                <h3>Get In Touch</h3>
+
+                <div class="contact-info-grid">
+
+                    <div class="contact-info-item">
+
+                        <span class="contact-icon">📞</span>
+
+                        <div>
+                            <strong>Phone</strong>
+                            <p>+254 713 382 050</p>
+                        </div>
+
+                    </div>
+
+                    <div class="contact-info-item">
+
+                        <span class="contact-icon">💬</span>
+
+                        <div>
+                            <strong>WhatsApp</strong>
+                            <p>+254 713 382 050</p>
+                        </div>
+
+                    </div>
+
+                    <div class="contact-info-item">
+
+                        <span class="contact-icon">✉️</span>
+
+                        <div>
+                            <strong>Email</strong>
+                            <p>info@dumara.co.ke</p>
+                        </div>
+
+                    </div>
+
+                    <div class="contact-info-item">
+
+                        <span class="contact-icon">📍</span>
+
+                        <div>
+                            <strong>Location</strong>
+                            <p>Nairobi, Kenya</p>
+                        </div>
+
+                    </div>
+
+                    <div class="contact-info-item">
+
+                        <span class="contact-icon">🕒</span>
+
+                        <div>
+                            <strong>Business Hours</strong>
+                            <p>Mon - Sat: 8:00 AM - 6:00 PM</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="checkout-card">
+
+                <h3>Why Contact Us?</h3>
+
+                <div class="contact-benefits">
+
+                    <div class="benefit-item">
+                        ✓ Parts Compatibility Assistance
+                    </div>
+
+                    <div class="benefit-item">
+                        ✓ Order Tracking Support
+                    </div>
+
+                    <div class="benefit-item">
+                        ✓ Fitment Booking Assistance
+                    </div>
+
+                    <div class="benefit-item">
+                        ✓ Fast Customer Service
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+
+        <div class="order-summary-card">
+
+            <h3>Send Us a Message</h3>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Full Name"
+                    class="form-control">
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email Address"
+                    class="form-control mt-15">
+
+                <input
+                    type="text"
+                    name="phone"
+                    placeholder="Phone Number"
+                    class="form-control mt-15">
+
+                <input
+                    type="text"
+                    name="subject"
+                    placeholder="Subject"
+                    class="form-control mt-15">
+
+                <textarea
+                    name="message"
+                    rows="6"
+                    placeholder="How can we help you?"
+                    class="form-control mt-15"></textarea>
+
+                <button
+                    type="submit"
+                    class="contact-submit-btn">
+                    Send Message
+                </button>
+
+            </form>
+
+            <div class="contact-security">
+                🔒 Your information is secure
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="contact-quick-actions">
+
+        <div class="checkout-card">
+
+            <h3>Quick Actions</h3>
+
+            <div class="quick-actions-grid">
+
+                <a href="tel:+254713382050" class="quick-action-card">
+                    📞 Call Us
+                </a>
+
+                <a href="#" class="quick-action-card">
+                    💬 WhatsApp Us
+                </a>
+
+                <a href="{% url 'parts:payment_status' %}" class="quick-action-card">
+                    📦 Track Order
+                </a>
+
+                <a href="{% url 'parts:shop' %}" class="quick-action-card">
+                    🚗 Shop Parts
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

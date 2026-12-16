@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <h1>Profile Settings</h1>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.first_name }}
+
+            {{ form.last_name }}
+
+            {{ form.email }}
+
+            {{ form.phone }}
+
+            <button
+                type="submit"
+                class="checkout-btn"
+            >
+                Save Changes
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

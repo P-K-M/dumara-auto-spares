@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <div class="container">
+
+        <!-- ============================================= -->
+        <!-- HEADER                                        -->
+        <!-- ============================================= -->
+
+        <div class="dashboard-header">
+
+            <div class="dashboard-header-content">
+
+                <h1>
+
+                    <i class="fas fa-car-side"></i>
+
+                    Add a Vehicle
+
+                </h1>
+
+                <p>
+
+                    Save your vehicle once and Dumara Auto Spares will automatically recommend only compatible genuine and aftermarket spare parts whenever you shop.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- ============================================= -->
+        <!-- CONTENT                                       -->
+        <!-- ============================================= -->
+
+        <div class="dashboard-section">
+
+            <div class="add-vehicle-layout">
+
+                <!-- ================================= -->
+                <!-- FORM                              -->
+                <!-- ================================= -->
+
+                <div class="add-vehicle-card">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>
+
+                                Vehicle Information
+
+                            </h2>
+
+                            <p>
+
+                                Select your vehicle details below.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <form method="post">
+
+                        {% csrf_token %}
+
+                        <div class="garage-form-grid">
+
+                            <div class="form-group">
+
+                                <label>
+
+                                    Vehicle Make
+
+                                </label>
+
+                                {{ form.make }}
+
+                                <small>
+
+                                    Select the manufacturer.
+
+                                </small>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label>
+
+                                    Vehicle Model
+
+                                </label>
+
+                                {{ form.model }}
+
+                                <small>
+
+                                    Models load automatically.
+
+                                </small>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label>
+
+                                    Model Year
+
+                                </label>
+
+                                {{ form.year }}
+
+                                <small>
+
+                                    Select your production year.
+
+                                </small>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label>
+
+                                    Engine
+
+                                </label>
+
+                                {{ form.engine }}
+
+                                <small>
+
+                                    Available engines are filtered automatically.
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="garage-form-buttons">
+
+                            <a
+                                href="{% url 'parts:garage' %}"
+                                class="secondary-btn"
+                            >
+
+                                <i class="fas fa-arrow-left"></i>
+
+                                Back
+
+                            </a>
+
+                            <button
+                                type="submit"
+                                class="dashboard-primary-btn"
+                            >
+
+                                <i class="fas fa-save"></i>
+
+                                Save Vehicle
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- ================================= -->
+                <!-- SIDEBAR                           -->
+                <!-- ================================= -->
+
+                <div class="add-vehicle-sidebar">
+
+                    <div class="dashboard-card dashboard-card-blue">
+
+                        <div class="dashboard-card-icon">
+
+                            <i class="fas fa-check-circle"></i>
+
+                        </div>
+
+                        <div class="dashboard-card-content">
+
+                            <h3>
+
+                                Perfect Compatibility
+
+                            </h3>
+
+                            <small>
+
+                                Every part shown is matched against your saved vehicle.
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-card dashboard-card-orange">
+
+                        <div class="dashboard-card-icon">
+
+                            <i class="fas fa-bolt"></i>
+
+                        </div>
+
+                        <div class="dashboard-card-content">
+
+                            <h3>
+
+                                Faster Shopping
+
+                            </h3>
+
+                            <small>
+
+                                Skip entering your vehicle every time you search.
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-card dashboard-card-green">
+
+                        <div class="dashboard-card-icon">
+
+                            <i class="fas fa-shield-alt"></i>
+
+                        </div>
+
+                        <div class="dashboard-card-content">
+
+                            <h3>
+
+                                Buy With Confidence
+
+                            </h3>
+
+                            <small>
+
+                                Reduce the risk of purchasing incorrect spare parts.
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-card">
+
+                        <div class="dashboard-card-icon">
+
+                            <i class="fas fa-lightbulb"></i>
+
+                        </div>
+
+                        <div class="dashboard-card-content">
+
+                            <h3>
+
+                                Did You Know?
+
+                            </h3>
+
+                            <small>
+
+                                Your saved vehicle will also be used to personalise recommendations throughout Dumara Auto Spares.
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

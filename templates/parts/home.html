@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dumara AI | Find the Right Automotive Part in Kenya{% endblock %}
+{% block meta_description %}Find automotive parts, check recorded vehicle compatibility and get help sourcing parts with Dumara AI.{% endblock %}
+{% block og_title %}Dumara AI | Automotive Parts Discovery{% endblock %}
+{% block og_description %}Find the right part, check vehicle fitment records and get help sourcing automotive parts with Dumara.{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/dumara-ai.css' %}?v=20261119b">
+
+<main class="dumara-ai-home">
+    <section class="ai-hero" aria-labelledby="ai-hero-title">
+        <div class="ai-hero-glow ai-hero-glow-one"></div>
+        <div class="ai-hero-glow ai-hero-glow-two"></div>
+        <div class="container ai-hero-inner">
+            <div class="ai-intro">
+                <span class="ai-eyebrow"><span class="ai-live-dot"></span> DUMARA INTELLIGENT PARTS ASSISTANT</span>
+                <h1 id="ai-hero-title">The right part starts with the <span>right answer.</span></h1>
+                <p>Describe what you need. Explore Dumara's parts references, check recorded vehicle fitment and get help sourcing the right component.</p>
+                <div class="ai-proof-points">
+                    <span><i class="fas fa-database" aria-hidden="true"></i> Real catalogue references</span>
+                    <span><i class="fas fa-car" aria-hidden="true"></i> Vehicle fitment records</span>
+                    <span><i class="fas fa-headset" aria-hidden="true"></i> Human sourcing support</span>
+                </div>
+            </div>
+
+            <div class="ai-workspace" id="dumaraAiWorkspace" data-chat-url="{% url 'parts:ai_chat' %}" data-catalogue-url="{% url 'parts:ai_catalogue_search' %}">
+                <div class="ai-workspace-main">
+                    <div class="ai-workspace-heading">
+                        <div class="ai-assistant-mark"><i class="fas fa-bolt" aria-hidden="true"></i></div>
+                        <div>
+                            <h2>Ask Dumara</h2>
+                            <p>Parts discovery workspace</p>
+                        </div>
+                        <span class="ai-status"><span></span> Catalogue connected</span>
+                    </div>
+
+                    <div class="ai-conversation" id="aiConversation" aria-live="polite" aria-label="Dumara assistant conversation">
+                        <div class="ai-message ai-message-assistant">
+                            <div class="ai-message-avatar"><i class="fas fa-bolt" aria-hidden="true"></i></div>
+                            <div class="ai-message-bubble">
+                                <strong>Welcome to Dumara.</strong>
+                                <p>Tell me the part you are looking for. A part number, OE number, brand or vehicle details can help narrow the search.</p>
+                                <small>Catalogue matches are references only. Price and stock availability are currently confirmed by the Dumara team.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ai-prompt-label">TRY ASKING</div>
+                    <div class="ai-prompt-chips">
+                        <button type="button" class="ai-prompt-chip" data-prompt="Find brake pads for a Toyota Axio">Brake pads for my Toyota</button>
+                        <button type="button" class="ai-prompt-chip" data-prompt="Search for Denso spark plugs">Find Denso spark plugs</button>
+                        <button type="button" class="ai-prompt-chip" data-prompt="I have an OE number and need a matching part">Search by OE number</button>
+                    </div>
+
+                    <form class="ai-composer" id="aiComposer">
+                        {% csrf_token %}
+                        <label class="sr-only" for="aiMessageInput">Describe the part you need</label>
+                        <textarea id="aiMessageInput" name="message" rows="2" maxlength="500" placeholder="Describe the part, part number or vehicle..." required></textarea>
+                        <button type="submit" id="aiSendButton" aria-label="Search Dumara catalogue">
+                            <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                        </button>
+                    </form>
+                    <div class="ai-composer-footnote"><i class="fas fa-lock" aria-hidden="true"></i> Your conversation is used to answer your parts question. Do not enter passwords, card details or M-Pesa PINs.</div>
+                </div>
+
+                <aside class="ai-workspace-aside" aria-label="Dumara assistant capabilities">
+                    <div class="ai-aside-topline">YOUR AUTOMOTIVE DESK</div>
+                    <h3>More than a parts search.</h3>
+                    <p class="ai-aside-description">A guided starting point for finding, checking and sourcing automotive parts.</p>
+
+                    <div class="ai-capability-list">
+                        <div class="ai-capability">
+                            <span class="ai-capability-icon"><i class="fas fa-search" aria-hidden="true"></i></span>
+                            <div><strong>Find a part</strong><small>Search names, part numbers and OE references.</small></div>
+                        </div>
+                        <div class="ai-capability">
+                            <span class="ai-capability-icon"><i class="fas fa-car-side" aria-hidden="true"></i></span>
+                            <div><strong>Check compatibility</strong><small>Check recorded vehicle, year and engine fitment data.</small></div>
+                        </div>
+                        <div class="ai-capability">
+                            <span class="ai-capability-icon"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i></span>
+                            <div><strong>Technical guidance</strong><small>Get general automotive explanations and practical next steps.</small></div>
+                        </div>
+                        <div class="ai-capability">
+                            <span class="ai-capability-icon"><i class="fas fa-box-open" aria-hidden="true"></i></span>
+                            <div><strong>Source a part</strong><small>Send a request when a part is not listed.</small></div>
+                        </div>
+                    </div>
+
+                    <a class="ai-request-link" href="{% url 'parts:request_part' %}">Request a part directly <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <div class="ai-data-note"><i class="fas fa-circle-info" aria-hidden="true"></i><span>Dumara catalogue results, recorded fitment and general automotive guidance are clearly distinguished. Price and stock still require confirmation.</span></div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="ai-trust-section">
+        <div class="container">
+            <div class="ai-section-heading">
+                <span class="ai-section-kicker">THE DUMARA STANDARD</span>
+                <h2>Parts decisions built on better information.</h2>
+                <p>We bring catalogue references, vehicle data and sourcing support together so you can take the next step with greater confidence.</p>
+            </div>
+            <div class="ai-trust-grid">
+                <article class="ai-trust-card"><span><i class="fas fa-fingerprint" aria-hidden="true"></i></span><h3>Reference-led search</h3><p>Search by part name, part number, brand or original equipment reference.</p></article>
+                <article class="ai-trust-card"><span><i class="fas fa-car-burst" aria-hidden="true"></i></span><h3>Fitment awareness</h3><p>Vehicle matching is grounded in available catalogue fitment records, not guesswork.</p></article>
+                <article class="ai-trust-card"><span><i class="fas fa-people-arrows-left-right" aria-hidden="true"></i></span><h3>Real sourcing support</h3><p>When you need a part that is not listed, our existing request process connects you with the team.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <section class="ai-how-section">
+        <div class="container ai-how-layout">
+            <div>
+                <span class="ai-section-kicker">HOW IT WORKS</span>
+                <h2>From question to the next right step.</h2>
+                <p>Start with what you know. Dumara helps narrow the reference and makes clear what still needs confirmation.</p>
+            </div>
+            <div class="ai-steps">
+                <div class="ai-step"><b>01</b><div><strong>Describe your need</strong><p>Share the part name, part number or vehicle details.</p></div></div>
+                <div class="ai-step"><b>02</b><div><strong>Review the evidence</strong><p>See catalogue references and the fitment information available.</p></div></div>
+                <div class="ai-step"><b>03</b><div><strong>Confirm or request</strong><p>Ask Dumara to confirm price and availability, or submit a sourcing request.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ai-brand-section">
+        <div class="container">
+            <div class="ai-brand-heading"><span class="ai-section-kicker">VEHICLE BRANDS WE SUPPORT</span><h2>Find parts for the vehicle you drive.</h2></div>
+            <div class="ai-brand-strip">
+                {% for slug, name in brands %}
+                    <a href="{% url 'parts:shop' %}?make={{ name|urlencode }}" aria-label="Browse {{ name }} parts"><img src="/media/parts/{{ slug }}_brand.png" alt="{{ name }}" loading="lazy"><span>{{ name }}</span></a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="ai-final-cta">
+        <div class="container ai-final-cta-inner">
+            <div><span class="ai-section-kicker">NEED A HARD-TO-FIND PART?</span><h2>Let Dumara help you source it.</h2><p>Share your vehicle and part details with our team.</p></div>
+            <div class="ai-final-actions"><a href="{% url 'parts:request_part' %}" class="ai-primary-button">Request a Part <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="{% url 'parts:shop' %}" class="ai-secondary-button">Browse Shop Parts</a></div>
+        </div>
+    </section>
+</main>
+<script src="{% static 'js/dumara-ai.js' %}" defer></script>
+{% endblock %}

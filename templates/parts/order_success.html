@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="success-page">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+
+            ✓
+
+        </div>
+
+        <h1>
+            Payment Successful
+        </h1>
+
+        <p>
+            Thank you for your purchase.
+        </p>
+
+        <div class="success-summary">
+
+            <div class="summary-line">
+
+                <span>
+                    Order Number
+                </span>
+
+                <strong>
+                    {{ order.invoice_number }}
+                </strong>
+
+            </div>
+
+            <div class="summary-line">
+
+                <span>
+                    Amount
+                </span>
+
+                <strong>
+                    KES {{ order.total }}
+                </strong>
+
+            </div>
+
+            <div class="summary-line">
+
+                <span>
+                    Payment Method
+                </span>
+
+                <strong>
+                    {{ order.payment_method }}
+                </strong>
+
+            </div>
+
+            <div class="summary-line">
+
+                <span>
+                    Transaction
+                </span>
+
+                <strong>
+                    {{ order.mpesa_receipt }}
+                </strong>
+
+            </div>
+
+        </div>
+
+        <div class="success-actions">
+
+            <a
+                href="/invoice/{{ order.id }}/"
+                class="success-btn">
+
+                Download Invoice
+
+            </a>
+
+            <a
+                href="/track-order/{{ order.id }}/"
+                class="secondary-btn">
+
+                Track Order
+
+            </a>
+
+            <a
+                href="/"
+                class="secondary-btn">
+
+                Continue Shopping
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Title</title>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--</body>-->
+<!--</html>-->
+
+<div class="product-card">
+
+    <a href="{% url 'part_detail' product.part_number %}">
+
+        <div class="product-image-wrapper">
+
+            {% if product.image %}
+
+                <img src="{{ product.image.url }}"
+                     alt="{{ product.name }}"
+                     class="product-image">
+
+            {% else %}
+
+                <img src="{{ MEDIA_URL }}parts/no-image.png"
+                     alt="{{ product.name }}"
+                     class="product-image">
+
+            {% endif %}
+
+        </div>
+
+        <div class="product-info">
+
+            <h3 class="product-name">
+                {{ product.name }}
+            </h3>
+
+            <p class="product-part-number">
+                {{ product.part_number }}
+            </p>
+
+            <div class="product-price">
+
+                KES {{ product.price }}
+
+            </div>
+
+        </div>
+
+    </a>
+
+</div>

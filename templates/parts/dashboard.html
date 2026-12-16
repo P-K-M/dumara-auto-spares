@@ -1,0 +1,737 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <div class="container">
+
+        <!-- ================= DASHBOARD HEADER ================= -->
+
+        <div class="dashboard-header">
+
+            <div class="dashboard-header-content">
+
+                <div>
+
+                    <h1>
+                        Welcome back,
+                        {{ user.first_name|default:user.username }}
+                    </h1>
+
+                    <p>
+                        Manage your orders, vehicles and favourite spare parts from one convenient dashboard.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= DASHBOARD STATISTICS ================= -->
+
+        <div class="dashboard-stats">
+
+            <!-- Total Orders -->
+
+            <div class="dashboard-card dashboard-card-blue">
+
+                <div class="dashboard-card-icon">
+
+                    <i class="fas fa-shopping-bag"></i>
+
+                </div>
+
+                <div class="dashboard-card-content">
+
+                    <h3>
+                        Total Orders
+                    </h3>
+
+                    <div class="dashboard-number">
+
+                        {{ total_orders }}
+
+                    </div>
+
+                    <small>
+                        Lifetime Orders
+                    </small>
+
+                </div>
+
+            </div>
+
+            <!-- Pending -->
+
+            <div class="dashboard-card dashboard-card-orange">
+
+                <div class="dashboard-card-icon">
+
+                    <i class="fas fa-clock"></i>
+
+                </div>
+
+                <div class="dashboard-card-content">
+
+                    <h3>
+                        Pending Orders
+                    </h3>
+
+                    <div class="dashboard-number">
+
+                        {{ pending_orders }}
+
+                    </div>
+
+                    <small>
+                        Awaiting Confirmation
+                    </small>
+
+                </div>
+
+            </div>
+
+            <!-- Completed -->
+
+            <div class="dashboard-card dashboard-card-green">
+
+                <div class="dashboard-card-icon">
+
+                    <i class="fas fa-circle-check"></i>
+
+                </div>
+
+                <div class="dashboard-card-content">
+
+                    <h3>
+                        Completed Orders
+                    </h3>
+
+                    <div class="dashboard-number">
+
+                        {{ completed_orders }}
+
+                    </div>
+
+                    <small>
+                        Successfully Delivered
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= QUICK ACTIONS ================= -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <h2>
+
+                    Quick Actions
+
+                </h2>
+
+                <p>
+
+                    Access your most frequently used features.
+
+                </p>
+
+            </div>
+
+            <div class="dashboard-actions-grid">
+
+                <!-- Shop -->
+
+                <a
+                    href="{% url 'parts:shop' %}"
+                    class="dashboard-action-card"
+                >
+
+                    <div class="action-icon">
+
+                        <i class="fas fa-shopping-cart"></i>
+
+                    </div>
+
+                    <h3>
+
+                        Shop Parts
+
+                    </h3>
+
+                    <p>
+
+                        Browse thousands of genuine and aftermarket spare parts.
+
+                    </p>
+
+                </a>
+
+                <!-- Orders -->
+
+                <a
+                    href="{% url 'parts:my_orders' %}"
+                    class="dashboard-action-card"
+                >
+
+                    <div class="action-icon">
+
+                        <i class="fas fa-truck-fast"></i>
+
+                    </div>
+
+                    <h3>
+
+                        Track Orders
+
+                    </h3>
+
+                    <p>
+
+                        Check your latest orders and delivery progress.
+
+                    </p>
+
+                </a>
+
+                <!-- Garage -->
+
+                <a
+                    href="{% url 'parts:garage' %}"
+                    class="dashboard-action-card"
+                >
+
+                    <div class="action-icon">
+
+                        <i class="fas fa-car-side"></i>
+
+                    </div>
+
+                    <h3>
+
+                        My Garage
+
+                    </h3>
+
+                    <p>
+
+                        Manage your saved vehicles and browse compatible parts.
+
+                    </p>
+
+                </a>
+
+                <!-- Wishlist -->
+
+                <a
+                    href="{% url 'parts:wishlist' %}"
+                    class="dashboard-action-card"
+                >
+
+                    <div class="action-icon">
+
+                        <i class="fas fa-heart"></i>
+
+                    </div>
+
+                    <h3>
+
+                        Wishlist
+
+                    </h3>
+
+                    <p>
+
+                        View all the spare parts you've saved for later.
+
+                    </p>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- ================= CURRENT ORDER ================= -->
+
+        {% if active_order %}
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <h2>
+
+                    Current Order
+
+                </h2>
+
+            </div>
+
+            <div class="current-order-card">
+
+                <div class="current-order-header">
+
+                    <div>
+
+                        <strong>
+
+                            Invoice
+
+                        </strong>
+
+                        <p>
+
+                            {{ active_order.invoice_number }}
+
+                        </p>
+
+                    </div>
+
+                    <span class="status-badge status-{{ active_order.status|lower }}">
+
+                        {{ active_order.status }}
+
+                    </span>
+
+                </div>
+
+                <div class="order-progress">
+
+                    <div class="progress-step active">
+
+                        <i class="fas fa-circle"></i>
+
+                        Ordered
+
+                    </div>
+
+                    <div class="progress-step active">
+
+                        <i class="fas fa-circle"></i>
+
+                        Confirmed
+
+                    </div>
+
+                    <div class="progress-step">
+
+                        <i class="fas fa-circle"></i>
+
+                        Shipped
+
+                    </div>
+
+                    <div class="progress-step">
+
+                        <i class="fas fa-circle"></i>
+
+                        Delivered
+
+                    </div>
+
+                </div>
+
+                {% if active_order.estimated_delivery %}
+
+                    <p class="delivery-date">
+
+                        Estimated Delivery:
+
+                        <strong>
+
+                            {{ active_order.estimated_delivery|date:"d M Y" }}
+
+                        </strong>
+
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+        <!-- ================= MY GARAGE ================= -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <h2>
+
+                    My Garage
+
+                </h2>
+
+                <a
+                    href="{% url 'parts:garage' %}"
+                    class="dashboard-view-all"
+                >
+
+                    View All
+
+                </a>
+
+            </div>
+
+            {% if vehicles %}
+
+                <div class="garage-grid">
+
+                    {% for vehicle in vehicles|slice:":3" %}
+
+                        <div class="garage-card">
+
+                            <div class="garage-icon">
+
+                                <i class="fas fa-car"></i>
+
+                            </div>
+
+                            <div class="garage-content">
+
+                                <h3>
+
+                                    {{ vehicle.make }}
+
+                                    {{ vehicle.model }}
+
+                                </h3>
+
+                                <p>
+
+                                    {{ vehicle.year }}
+
+                                </p>
+
+                            </div>
+
+                            <a
+                                href="{% url 'parts:shop_by_vehicle' %}"
+                                class="garage-btn"
+                            >
+
+                                Browse Parts
+
+                            </a>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="dashboard-empty-state">
+
+                    <i class="fas fa-car-side"></i>
+
+                    <h3>
+
+                        Your Garage is Empty
+
+                    </h3>
+
+                    <p>
+
+                        Save your vehicles to quickly find compatible spare parts.
+
+                    </p>
+
+                    <a
+                        href="{% url 'parts:garage' %}"
+                        class="dashboard-primary-btn"
+                    >
+
+                        Add Vehicle
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- ================= RECENT ORDERS ================= -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <h2>
+
+                    Recent Orders
+
+                </h2>
+
+                <a
+                    href="{% url 'parts:my_orders' %}"
+                    class="dashboard-view-all"
+                >
+
+                    View All
+
+                </a>
+
+            </div>
+
+            {% if recent_orders %}
+
+                <div class="recent-orders-table">
+
+                    <div class="recent-orders-header">
+
+                        <span>
+
+                            Invoice
+
+                        </span>
+
+                        <span>
+
+                            Date
+
+                        </span>
+
+                        <span>
+
+                            Status
+
+                        </span>
+
+                        <span>
+
+                            Total
+
+                        </span>
+
+                    </div>
+
+                    {% for order in recent_orders %}
+
+                        <div class="order-row">
+
+                            <span>
+
+                                {{ order.invoice_number }}
+
+                            </span>
+
+                            <span>
+
+                                {{ order.created_at|date:"d M Y" }}
+
+                            </span>
+
+                            <span>
+
+                                <span class="status-badge status-{{ order.status|lower }}">
+
+                                    {{ order.status }}
+
+                                </span>
+
+                            </span>
+
+                            <span>
+
+                                KES {{ order.total }}
+
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="dashboard-empty-state">
+
+                    <i class="fas fa-box-open"></i>
+
+                    <h3>
+
+                        No Orders Yet
+
+                    </h3>
+
+                    <p>
+
+                        Start shopping and your order history will appear here.
+
+                    </p>
+
+                    <a
+                        href="{% url 'parts:shop' %}"
+                        class="dashboard-primary-btn"
+                    >
+
+                        Shop Parts
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- ================= WISHLIST ================= -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <h2>
+
+                    Wishlist
+
+                </h2>
+
+                <a
+                    href="{% url 'parts:wishlist' %}"
+                    class="dashboard-view-all"
+                >
+
+                    View All
+
+                </a>
+
+            </div>
+
+            {% if wishlist_items %}
+
+                <div class="wishlist-grid">
+
+                    {% for item in wishlist_items|slice:":4" %}
+
+                        <div class="wishlist-card">
+
+                            <div class="wishlist-icon">
+
+                                <i class="fas fa-heart"></i>
+
+                            </div>
+
+                            <h3>
+
+                                {{ item.part.name }}
+
+                            </h3>
+
+                            <p>
+
+                                KES {{ item.part.price }}
+
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="dashboard-empty-state">
+
+                    <i class="fas fa-heart"></i>
+
+                    <h3>
+
+                        Your Wishlist is Empty
+
+                    </h3>
+
+                    <p>
+
+                        Save your favourite spare parts and access them anytime.
+
+                    </p>
+
+                    <a
+                        href="{% url 'parts:shop' %}"
+                        class="dashboard-primary-btn"
+                    >
+
+                        Browse Parts
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- ================= RECOMMENDED PARTS ================= -->
+
+        {% if recommended_parts %}
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <h2>
+
+                    Recommended For Your Vehicles
+
+                </h2>
+
+            </div>
+
+            <div class="recommended-grid">
+
+                {% for part in recommended_parts|slice:":4" %}
+
+                    <a
+                        href="{% url 'parts:part_detail' part.part_number %}"
+                        class="recommended-card"
+                    >
+
+                        <img
+                            src="{{ part.image.url }}"
+                            alt="{{ part.name }}"
+                        >
+
+                        <h3>
+
+                            {{ part.name }}
+
+                        </h3>
+
+                        <p>
+
+                            KES {{ part.price }}
+
+                        </p>
+
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

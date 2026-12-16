@@ -1,0 +1,132 @@
+{% load static %}
+
+{% for part in parts %}
+
+<div class="product-card">
+
+    <!-- ================= PRODUCT IMAGE ================= -->
+
+    <div class="product-image-wrapper">
+
+        <!-- STOCK BADGE -->
+
+        {% if part.quantity > 0 %}
+
+            <span class="stock-badge">
+                In Stock
+            </span>
+
+        {% endif %}
+
+
+        <!-- WISHLIST BUTTON -->
+
+        <button
+            type="button"
+            class="wishlist-btn"
+            onclick="toggleWishlist('{{ part.part_number }}')"
+        >
+            ♡
+        </button>
+
+        <!-- PRODUCT IMAGE -->
+
+        <a href="{% url 'parts:part_detail' part.part_number %}">
+
+            {% if part.image %}
+
+                <img
+                    src="{{ part.image.url }}"
+                    alt="{{ part.name }}"
+                    class="product-image"
+                    loading="lazy"
+                >
+
+            {% else %}
+
+                <img
+                    src="{% static 'images/no-image.jpg' %}"
+                    alt="{{ part.name }}"
+                    class="product-image"
+                    loading="lazy"
+                >
+
+            {% endif %}
+
+        </a>
+
+    </div>
+
+    <!-- ================= PRODUCT INFO ================= -->
+
+    <div class="product-info">
+
+        {% if part.category %}
+            <div class="product-category">
+                {{ part.category.name }}
+            </div>
+        {% endif %}
+
+        <h3 class="product-name">
+
+            <a href="{% url 'parts:part_detail' part.part_number %}">
+                {{ part.name }}
+            </a>
+
+        </h3>
+
+        <div class="product-part">
+            Part No: {{ part.part_number }}
+        </div>
+
+        {% if part.brand %}
+            <div class="product-brand">
+                {{ part.brand.name }}
+            </div>
+        {% endif %}
+
+        <div class="product-price">
+            KES {{ part.price }}
+        </div>
+
+        <!-- ================= ACTION BUTTONS ================= -->
+
+        <div class="product-actions">
+
+            <a
+                href="{% url 'parts:part_detail' part.part_number %}"
+                class="view-btn"
+            >
+                View
+            </a>
+
+            <button
+                class="cart-btn"
+                onclick="addToCart('{{ part.part_number }}')"
+            >
+                Add to Cart
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="no-results-wrapper">
+
+    <div class="no-results">
+
+        <h3>No Parts Found</h3>
+
+        <p>
+            Try adjusting your search filters or vehicle selection.
+        </p>
+
+    </div>
+
+</div>
+
+{% endfor %}

@@ -1,0 +1,661 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="checkout-page">
+
+    <!-- ======================================================
+                        PAGE HEADER
+    ======================================================= -->
+
+    <div class="premium-page-header">
+
+        <div class="premium-header-content">
+
+            <div class="premium-header-text">
+
+                <span class="premium-badge">
+                    <i class="fas fa-search"></i>
+                    Parts Sourcing Service
+                </span>
+
+                <h1>Request a <span>Vehicle Part</span></h1>
+
+                <p>
+                    Can't find the part you're looking for? Tell us about your
+                    vehicle and we'll source genuine OEM or high-quality
+                    aftermarket parts for you.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="request-layout">
+
+        <!-- ======================================================
+                            LEFT SIDEBAR
+        ======================================================= -->
+
+        <div class="checkout-main">
+
+            <div class="checkout-card">
+
+                <h3>Need Help Finding a Part?</h3>
+
+                <div class="contact-benefits">
+
+                    <div class="benefit-item">
+                        ✓ Genuine OEM Parts
+                    </div>
+
+                    <div class="benefit-item">
+                        ✓ Quality Aftermarket Options
+                    </div>
+
+                    <div class="benefit-item">
+                        ✓ Fast Nationwide Sourcing
+                    </div>
+
+                    <div class="benefit-item">
+                        ✓ Professional Parts Matching
+                    </div>
+
+                    <div class="benefit-item">
+                        ✓ Secure Ordering
+                    </div>
+
+                    <div class="benefit-item">
+                        ✓ Response Within 24 Hours
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="checkout-card">
+
+                <h3>How It Works</h3>
+
+                <div class="contact-benefits">
+
+                    <div class="benefit-item">
+                        ① Select Your Vehicle
+                    </div>
+
+                    <div class="benefit-item">
+                        ② Tell Us the Part You Need
+                    </div>
+
+                    <div class="benefit-item">
+                        ③ Upload Photos (Optional)
+                    </div>
+
+                    <div class="benefit-item">
+                        ④ Receive Your Quotation
+                    </div>
+
+                    <div class="benefit-item">
+                        ⑤ Pay Securely
+                    </div>
+
+                    <div class="benefit-item">
+                        ⑥ Nationwide Delivery
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ======================================================
+                            REQUEST FORM
+        ======================================================= -->
+
+        <div class="request-form-container">
+
+            <form
+                id="requestPartForm"
+                method="POST"
+                enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <!-- =====================================================
+                     VEHICLE INFORMATION
+                ====================================================== -->
+
+                <section class="request-card">
+
+                    <div class="section-header">
+
+                        <h2>
+                            <i class="fas fa-car"></i>
+                            Vehicle Information
+                        </h2>
+
+                        <p>
+                            Select your vehicle to help us identify the correct part.
+                        </p>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <!-- ==========================================
+                             MAKE
+                        =========================================== -->
+
+                        <div class="form-field">
+
+                            {{ form.vehicle_make.label_tag }}
+
+                            {{ form.vehicle_make }}
+
+                            {% if form.vehicle_make.errors %}
+                                <div class="field-error">
+                                    {{ form.vehicle_make.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- ==========================================
+                             MODEL
+                        =========================================== -->
+
+                        <div class="form-field">
+
+                            {{ form.vehicle_model.label_tag }}
+
+                            {{ form.vehicle_model }}
+
+                            {% if form.vehicle_model.errors %}
+                                <div class="field-error">
+                                    {{ form.vehicle_model.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- ==========================================
+                             YEAR
+                        =========================================== -->
+
+                        <div class="form-field">
+
+                            {{ form.vehicle_year.label_tag }}
+
+                            {{ form.vehicle_year }}
+
+                            {% if form.vehicle_year.errors %}
+                                <div class="field-error">
+                                    {{ form.vehicle_year.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- ==========================================
+                             ENGINE
+                        =========================================== -->
+
+                        <div class="form-field">
+
+                            {{ form.engine_size.label_tag }}
+
+                            {{ form.engine_size }}
+
+                            {% if form.engine_size.errors %}
+                                <div class="field-error">
+                                    {{ form.engine_size.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- ==========================================
+                             FUEL TYPE
+                        =========================================== -->
+
+                        <div class="form-field">
+
+                            {{ form.fuel_type.label_tag }}
+
+                            {{ form.fuel_type }}
+
+                            {% if form.fuel_type.errors %}
+                                <div class="field-error">
+                                    {{ form.fuel_type.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- =====================================================
+                     PART INFORMATION
+                ====================================================== -->
+
+                <section class="request-card">
+
+                    <div class="section-header">
+
+                        <h2>
+                            <i class="fas fa-cogs"></i>
+                            Part Information
+                        </h2>
+
+                        <p>
+                            Tell us which part you need.
+                        </p>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <!-- ==========================================
+                             PART NAME
+                        =========================================== -->
+
+                        <div class="form-field">
+
+                            {{ form.part_name.label_tag }}
+
+                            {{ form.part_name }}
+
+                            {% if form.part_name.errors %}
+                                <div class="field-error">
+                                    {{ form.part_name.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- ==========================================
+                             OEM NUMBER
+                        =========================================== -->
+
+                        <div class="form-field">
+
+                            {{ form.oem_number.label_tag }}
+
+                            {{ form.oem_number }}
+
+                            {% if form.oem_number.errors %}
+                                <div class="field-error">
+                                    {{ form.oem_number.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- ==========================================
+                             QUANTITY
+                        =========================================== -->
+
+                        <div class="form-field">
+
+                            {{ form.quantity.label_tag }}
+
+                            {{ form.quantity }}
+
+                            {% if form.quantity.errors %}
+                                <div class="field-error">
+                                    {{ form.quantity.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- ==========================================
+                             URGENCY
+                        =========================================== -->
+
+                        <div class="form-field">
+
+                            {{ form.urgency.label_tag }}
+
+                            {{ form.urgency }}
+
+                            {% if form.urgency.errors %}
+                                <div class="field-error">
+                                    {{ form.urgency.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- ==========================================
+                             PREFERRED PART
+                        =========================================== -->
+
+                        <div class="form-field">
+
+                            {{ form.preferred_part.label_tag }}
+
+                            {{ form.preferred_part }}
+
+                            {% if form.preferred_part.errors %}
+                                <div class="field-error">
+                                    {{ form.preferred_part.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ======================================================
+                    UPLOAD PHOTOS
+                ====================================================== -->
+
+                <div class="request-card">
+
+                    <div class="section-header">
+
+                        <div>
+
+                            <h3 class="form-section-title">
+
+                                Upload Photos
+
+                            </h3>
+
+                            <p>
+
+                                Photos help us identify the correct replacement
+                                part and reduce the chance of ordering the wrong
+                                item.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="upload-grid">
+
+                        <!-- ========================================= -->
+                        <!-- PART PHOTO -->
+                        <!-- ========================================= -->
+
+                        <div class="upload-card">
+
+                            <div class="upload-icon">
+
+                                📷
+
+                            </div>
+
+                            <h4>
+
+                                Part Photo
+
+                            </h4>
+
+                            <p>
+
+                                Upload a picture of the required part if available.
+
+                            </p>
+
+                            {{ form.part_photo }}
+
+                            <div class="file-upload-row">
+
+                                <label
+                                    for="id_part_photo"
+                                    class="upload-btn">
+
+                                    Choose File
+
+                                </label>
+
+                                <span
+                                    id="part-photo-name"
+                                    class="selected-file">
+
+                                    No file selected
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ========================================= -->
+                        <!-- OLD PART -->
+                        <!-- ========================================= -->
+
+                        <div class="upload-card">
+
+                            <div class="upload-icon">
+
+                                🔧
+
+                            </div>
+
+                            <h4>
+
+                                Old Part
+
+                            </h4>
+
+                            <p>
+
+                                Upload the removed part to help us verify fitment.
+
+                            </p>
+
+                            {{ form.old_part_photo }}
+
+                            <div class="file-upload-row">
+
+                                <label
+                                    for="id_old_part_photo"
+                                    class="upload-btn">
+
+                                    Choose File
+
+                                </label>
+
+                                <span
+                                    id="old-part-name"
+                                    class="selected-file">
+
+                                    No file selected
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ========================================= -->
+                        <!-- VIN -->
+                        <!-- ========================================= -->
+
+                        <div class="upload-card">
+
+                            <div class="upload-icon">
+
+                                🚗
+
+                            </div>
+
+                            <h4>
+
+                                VIN Plate
+
+                            </h4>
+
+                            <p>
+
+                                Upload your VIN plate for accurate vehicle matching.
+
+                            </p>
+
+                            {{ form.vin_photo }}
+
+                            <div class="file-upload-row">
+
+                                <label
+                                    for="id_vin_photo"
+                                    class="upload-btn">
+
+                                    Choose File
+
+                                </label>
+
+                                <span
+                                    id="vin-photo-name"
+                                    class="selected-file">
+
+                                    No file selected
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ======================================================
+                    CONTACT INFORMATION
+                ====================================================== -->
+
+                <div class="request-card">
+
+                    <div class="section-header">
+
+                        <div>
+
+                            <h3 class="form-section-title">
+
+                                Contact Information
+
+                            </h3>
+
+                            <p>
+
+                                We'll use these details to send your quotation and
+                                contact you if we need additional information.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-field">
+
+                            {{ form.customer_name.label_tag }}
+
+                            {{ form.customer_name }}
+
+                        </div>
+
+                        <div class="form-field">
+
+                            {{ form.phone.label_tag }}
+
+                            {{ form.phone }}
+
+                        </div>
+
+                        <div class="form-field full-width">
+
+                            {{ form.email.label_tag }}
+
+                            {{ form.email }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ======================================================
+                    ADDITIONAL NOTES
+                ====================================================== -->
+
+                <div class="request-card">
+
+                    <div class="section-header">
+
+                        <div>
+
+                            <h3 class="form-section-title">
+
+                                Additional Notes
+
+                            </h3>
+
+                            <p>
+
+                                Tell us anything that will help identify the correct
+                                replacement part.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-field full-width">
+
+                        {{ form.notes }}
+
+                    </div>
+
+                </div>
+
+                <div class="request-form-footer">
+
+                <button
+                    type="submit"
+                    class="checkout-btn request-submit-btn">
+
+                    REQUEST MY PART
+
+                </button>
+
+                <div class="secure-checkout">
+
+                    🔒 Your request is securely submitted to our parts sourcing team.
+
+                </div>
+
+            </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,402 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="tracking-page">
+
+    <!-- ===================================== -->
+    <!-- TRACK ORDER HEADER -->
+    <!-- ===================================== -->
+
+    <div class="tracking-search-card">
+
+        <h1>Track Your Order</h1>
+
+        <p>
+            Enter your invoice number or phone number
+            to view the latest order status.
+        </p>
+
+        <div class="tracking-search-row">
+
+            <input
+                id="trackInput"
+                type="text"
+                placeholder="Invoice Number or Phone Number"
+                class="tracking-input"
+            >
+
+            <button
+                onclick="trackOrder()"
+                class="track-btn"
+            >
+                Track Order
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- RESULTS -->
+    <!-- ===================================== -->
+
+    <div
+        id="orderResult"
+        style="display:none;"
+    >
+
+        <!-- Content injected via JavaScript -->
+
+    </div>
+
+</div>
+
+
+<script>
+
+async function trackOrder() {
+
+    const query = document
+        .getElementById("trackInput")
+        .value
+        .trim();
+
+    if (!query) {
+
+        alert(
+            "Please enter an invoice number or phone number."
+        );
+
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/track-order/?q=${encodeURIComponent(query)}`
+        );
+
+        const data = await response.json();
+
+        const result =
+            document.getElementById("orderResult");
+
+        result.style.display = "block";
+
+        if (data.error) {
+
+            result.innerHTML = `
+                <div class="tracking-error">
+                    ${data.error}
+                </div>
+            `;
+
+            return;
+        }
+
+        const statuses = [
+            "PENDING",
+            "CONFIRMED",
+            "PROCESSING",
+            "SHIPPED",
+            "DELIVERED"
+        ];
+
+        const currentIndex =
+            statuses.indexOf(data.status);
+
+        result.innerHTML = `
+
+        <!-- ===================================== -->
+        <!-- ORDER HEADER -->
+        <!-- ===================================== -->
+
+        <div class="tracking-card">
+
+            <div class="tracking-top">
+
+                <h2>
+                    Invoice ${data.invoice}
+                </h2>
+
+                <span class="status-badge">
+                    ${data.status}
+                </span>
+
+            </div>
+
+            <!-- ===================================== -->
+            <!-- STATUS TRACKER -->
+            <!-- ===================================== -->
+
+            <div class="progress-wrapper">
+
+                ${statuses.map((status, index) => `
+
+                    <div class="progress-step">
+
+                        <div class="
+                            progress-circle
+                            ${index <= currentIndex
+                                ? 'active'
+                                : ''
+                            }
+                        ">
+                            ${index + 1}
+                        </div>
+
+                        <div class="progress-label">
+                            ${status}
+                        </div>
+
+                    </div>
+
+                `).join("")}
+
+            </div>
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!-- ORDER SUMMARY -->
+        <!-- ===================================== -->
+
+        <div class="tracking-card">
+
+            <h3>Order Summary</h3>
+
+            <div class="summary-grid">
+
+                <div>
+                    <strong>Customer</strong><br>
+                    ${data.customer_name || '-'}
+                </div>
+
+                <div>
+                    <strong>Phone</strong><br>
+                    ${data.phone || '-'}
+                </div>
+
+                <div>
+                    <strong>Order Date</strong><br>
+                    ${data.created_at || '-'}
+                </div>
+
+                <div>
+                    <strong>Total</strong><br>
+                    KES ${data.total}
+                </div>
+
+                <div>
+                    <strong>Payment Method</strong><br>
+                    ${data.payment_method || '-'}
+                </div>
+
+                <div>
+                    <strong>Payment Status</strong><br>
+                    ${data.payment_status || '-'}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!-- DELIVERY -->
+        <!-- ===================================== -->
+
+        <div class="tracking-card">
+
+            <h3>Delivery Information</h3>
+
+            <div class="summary-grid">
+
+                <div>
+                    <strong>Delivery Type</strong><br>
+                    ${data.delivery_type || '-'}
+                </div>
+
+                <div>
+                    <strong>City</strong><br>
+                    ${data.city || '-'}
+                </div>
+
+                <div>
+                    <strong>Address</strong><br>
+                    ${data.address || '-'}
+                </div>
+
+                <div>
+                    <strong>Estimated Delivery</strong><br>
+                    ${data.estimated_delivery || '-'}
+                </div>
+
+            </div>
+
+            ${
+                data.tracking_notes
+                ?
+                `
+                <div class="tracking-notes">
+
+                    <strong>Tracking Notes</strong>
+
+                    <p>
+                        ${data.tracking_notes}
+                    </p>
+
+                </div>
+                `
+                :
+                ''
+            }
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!-- TIMELINE -->
+        <!-- ===================================== -->
+
+        <div class="tracking-card">
+
+            <h3>Order Timeline</h3>
+
+            <div class="timeline">
+
+                ${
+                    data.timeline && data.timeline.length
+                    ?
+                    data.timeline.map(event => `
+
+                        <div class="timeline-item">
+
+                            <div class="timeline-date">
+                                ${event.created_at}
+                            </div>
+
+                            <div class="timeline-content">
+
+                                <strong>
+                                    ${event.event_type}
+                                </strong>
+
+                                <p>
+                                    ${event.description}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    `).join('')
+                    :
+                    `
+                    <p>
+                        No timeline events available.
+                    </p>
+                    `
+                }
+
+            </div>
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!-- ORDER ITEMS -->
+        <!-- ===================================== -->
+
+        <div class="tracking-card">
+
+            <h3>Ordered Items</h3>
+
+            <table class="items-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Part</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    ${data.items.map(item => `
+
+                        <tr>
+
+                            <td>
+                                ${item.name}
+                            </td>
+
+                            <td>
+                                ${item.qty}
+                            </td>
+
+                            <td>
+                                KES ${item.price}
+                            </td>
+
+                        </tr>
+
+                    `).join("")}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        `;
+    }
+
+    catch (error) {
+
+        document
+            .getElementById("orderResult")
+            .innerHTML = `
+                <div class="tracking-error">
+                    Unable to retrieve order information.
+                </div>
+            `;
+    }
+}
+
+
+/* ===================================== */
+/* AUTO LOAD FROM URL */
+/* ===================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+        const invoice =
+            params.get("invoice");
+
+        if (invoice) {
+
+            document
+                .getElementById("trackInput")
+                .value = invoice;
+
+            trackOrder();
+        }
+    }
+);
+
+</script>
+
+{% endblock %}

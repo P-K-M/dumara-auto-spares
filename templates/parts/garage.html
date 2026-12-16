@@ -1,0 +1,410 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="garage-page">
+
+    <div class="garage-container">
+
+        <!-- ================= PAGE HEADER ================= -->
+
+        <div class="garage-header">
+
+            <div class="garage-header-content">
+
+                <h1>
+
+                    <i class="fas fa-car-side"></i>
+
+                    My Garage
+
+                </h1>
+
+                <p>
+
+                    Save your vehicles to quickly find compatible genuine and aftermarket spare parts.
+
+                </p>
+
+            </div>
+
+            <a
+                href="{% url 'parts:add_vehicle' %}"
+                class="garage-primary-btn"
+            >
+
+                <i class="fas fa-plus"></i>
+
+                Add Vehicle
+
+            </a>
+
+        </div>
+
+        <!-- ================= SUMMARY ================= -->
+
+        <div class="garage-summary">
+
+            <div class="garage-summary-card">
+
+                <i class="fas fa-car"></i>
+
+                <div>
+
+                    <h3>{{ vehicles|length }}</h3>
+
+                    <p>Saved Vehicles</p>
+
+                </div>
+
+            </div>
+
+            <div class="garage-summary-card">
+
+                <i class="fas fa-boxes-stacked"></i>
+
+                <div>
+
+                    <h3>{{ total_compatible_parts|default:"0" }}</h3>
+
+                    <p>Compatible Parts</p>
+
+                </div>
+
+            </div>
+
+            <div class="garage-summary-card">
+
+                <i class="fas fa-layer-group"></i>
+
+                <div>
+
+                    <h3>{{ total_categories|default:"0" }}</h3>
+
+                    <p>Part Categories</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= VEHICLES ================= -->
+
+        {% if vehicles %}
+
+        <div class="garage-grid">
+
+            {% for vehicle in vehicles %}
+
+            <div class="garage-card">
+
+                <!-- Vehicle Header -->
+
+                <div class="garage-card-header">
+
+                    <div class="garage-icon">
+
+                        <i class="fas fa-car"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2>
+
+                            {{ vehicle.make }}
+
+                            {{ vehicle.model }}
+
+                        </h2>
+
+                        <span class="garage-year">
+
+                            {{ vehicle.year }}
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- Vehicle Specifications -->
+
+                <div class="garage-specifications">
+
+                    {% if vehicle.engine %}
+
+                    <div class="spec-row">
+
+                        <span>Engine</span>
+
+                        <strong>{{ vehicle.engine }}</strong>
+
+                    </div>
+
+                    {% endif %}
+
+                    {% if vehicle.transmission %}
+
+                    <div class="spec-row">
+
+                        <span>Transmission</span>
+
+                        <strong>{{ vehicle.transmission }}</strong>
+
+                    </div>
+
+                    {% endif %}
+
+                    {% if vehicle.fuel_type %}
+
+                    <div class="spec-row">
+
+                        <span>Fuel Type</span>
+
+                        <strong>{{ vehicle.fuel_type }}</strong>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Compatibility -->
+
+                <div class="compatibility-card">
+
+                    <div class="compatibility-title">
+
+                        <i class="fas fa-circle-check"></i>
+
+                        Compatibility Summary
+
+                    </div>
+
+                    <div class="compatibility-stats">
+
+                        <div>
+
+                            <strong>
+
+                                {{ vehicle.compatible_parts_count|default:"0" }}
+
+                            </strong>
+
+                            <span>Compatible Parts</span>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+
+                                {{ vehicle.category_count|default:"0" }}
+
+                            </strong>
+
+                            <span>Categories</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="compatibility-footer">
+
+                        <i class="fas fa-shield-alt"></i>
+
+                        Genuine & Aftermarket Parts Available
+
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+
+                <div class="garage-actions">
+
+                    <a
+                        href="{% url 'parts:shop_by_vehicle' %}?make={{ vehicle.make }}&model={{ vehicle.model }}&year={{ vehicle.year }}"
+                        class="garage-btn garage-btn-primary"
+                    >
+
+                        <i class="fas fa-search"></i>
+
+                        Browse Parts
+
+                    </a>
+
+                    <a
+                        href="{% url 'parts:edit_vehicle' vehicle.id %}"
+                        class="garage-btn"
+                    >
+
+                        <i class="fas fa-pen"></i>
+
+                        Edit
+
+                    </a>
+
+                    <a
+                        href="{% url 'parts:delete_vehicle' vehicle.id %}"
+                        class="garage-btn garage-btn-danger"
+                    >
+
+                        <i class="fas fa-trash"></i>
+
+                        Delete
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <!-- ================= EMPTY STATE ================= -->
+
+        <div class="garage-empty">
+
+            <div class="garage-empty-icon">
+
+                <i class="fas fa-car-side"></i>
+
+            </div>
+
+            <h2>
+
+                Your Garage is Empty
+
+            </h2>
+
+            <p>
+
+                Save your first vehicle to instantly discover compatible spare parts, receive personalised recommendations and shop with confidence.
+
+            </p>
+
+            <a
+                href="{% url 'parts:add_vehicle' %}"
+                class="garage-primary-btn"
+            >
+
+                <i class="fas fa-plus"></i>
+
+                Add Your First Vehicle
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+        <!-- ================= BENEFITS ================= -->
+
+        <section class="garage-benefits">
+
+            <div class="section-garage-heading">
+
+                <h2>
+
+                    Why Save Your Vehicle?
+
+                </h2>
+
+                <p>
+
+                    Dumara Auto Spares uses your saved vehicle to recommend only the parts that fit.
+
+                </p>
+
+            </div>
+
+            <div class="garage-benefits-grid">
+
+                <div class="benefit-card">
+
+                    <i class="fas fa-bolt"></i>
+
+                    <h3>
+
+                        Faster Shopping
+
+                    </h3>
+
+                    <p>
+
+                        Instantly browse parts that fit your vehicle.
+
+                    </p>
+
+                </div>
+
+                <div class="benefit-card">
+
+                    <i class="fas fa-check-circle"></i>
+
+                    <h3>
+
+                        Better Compatibility
+
+                    </h3>
+
+                    <p>
+
+                        Reduce the risk of ordering incorrect parts.
+
+                    </p>
+
+                </div>
+
+                <div class="benefit-card">
+
+                    <i class="fas fa-star"></i>
+
+                    <h3>
+
+                        Personalised Recommendations
+
+                    </h3>
+
+                    <p>
+
+                        Discover products selected specifically for your vehicle.
+
+                    </p>
+
+                </div>
+
+                <div class="benefit-card">
+
+                    <i class="fas fa-clock"></i>
+
+                    <h3>
+
+                        Save Time
+
+                    </h3>
+
+                    <p>
+
+                        No need to enter your vehicle details every time you shop.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</section>
+
+{% endblock %}

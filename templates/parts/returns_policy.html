@@ -1,0 +1,346 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="checkout-page">
+
+    <!-- ======================================================
+                        PAGE HEADER
+    ======================================================= -->
+
+    <div class="checkout-header">
+
+        <h1>Returns & Refund Policy</h1>
+
+        <p>
+
+            We are committed to providing quality vehicle parts and excellent
+            customer service. If you experience any issues with your order,
+            please review our returns policy below.
+
+        </p>
+
+    </div>
+
+    <!-- ======================================================
+                        ELIGIBLE RETURNS
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>Eligible Returns</h2>
+
+            <p>
+
+                Returns may be accepted under the following circumstances.
+
+            </p>
+
+        </div>
+
+        <ul class="policy-list">
+
+            <li>Incorrect part supplied by Dumara Auto Spares.</li>
+
+            <li>Item damaged during delivery.</li>
+
+            <li>Manufacturing defect.</li>
+
+            <li>Approved warranty claim.</li>
+
+            <li>Item received significantly different from the order placed.</li>
+
+        </ul>
+
+    </section>
+
+    <!-- ======================================================
+                        RETURN CONDITIONS
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>Return Conditions</h2>
+
+            <p>
+
+                To qualify for a return, the following conditions must be met.
+
+            </p>
+
+        </div>
+
+        <ul class="policy-list">
+
+            <li>The part must be unused and uninstalled.</li>
+
+            <li>The original packaging must be intact.</li>
+
+            <li>All accessories and documentation must be included.</li>
+
+            <li>Proof of purchase must be provided.</li>
+
+            <li>The return request must be submitted within the applicable return period.</li>
+
+        </ul>
+
+    </section>
+
+    <!-- ======================================================
+                        NON-RETURNABLE ITEMS
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>Items That Cannot Be Returned</h2>
+
+            <p>
+
+                Certain products cannot be returned once supplied.
+
+            </p>
+
+        </div>
+
+        <ul class="policy-list">
+
+            <li>Electrical components that have been installed.</li>
+
+            <li>Special-order or custom-order parts.</li>
+
+            <li>Parts damaged through incorrect installation or misuse.</li>
+
+            <li>Lubricants, oils and other consumable products.</li>
+
+            <li>Products returned without original packaging.</li>
+
+        </ul>
+
+    </section>
+
+    <!-- ======================================================
+                        RETURN PERIOD
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>Return Timeframe</h2>
+
+        </div>
+
+        <div class="policy-highlight">
+
+            <h3>7-Day Return Window</h3>
+
+            <p>
+
+                Please notify us within <strong>7 days</strong> of receiving
+                your order if you believe a return is necessary.
+
+            </p>
+
+            <p>
+
+                Warranty claims may be accepted beyond this period where
+                covered by the manufacturer's warranty.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ======================================================
+                        REFUNDS
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>Refunds</h2>
+
+        </div>
+
+        <p>
+
+            Once the returned item has been inspected and approved,
+            refunds will be processed using the original payment method
+            whenever possible.
+
+        </p>
+
+        <p>
+
+            Processing times may vary depending on your payment provider.
+
+        </p>
+
+    </section>
+
+    <!-- ======================================================
+                        EXCHANGES
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>Exchanges</h2>
+
+        </div>
+
+        <p>
+
+            Where replacement stock is available, we may exchange the
+            returned product instead of issuing a refund.
+
+        </p>
+
+        <p>
+
+            If the requested replacement is unavailable, our team will
+            discuss suitable alternatives with you.
+
+        </p>
+
+    </section>
+
+    <!-- ======================================================
+                        HOW TO RETURN
+    ======================================================= -->
+
+    <section class="request-card">
+
+        <div class="section-header">
+
+            <h2>How to Request a Return</h2>
+
+        </div>
+
+        <div class="policy-steps">
+
+            <div class="policy-step">
+
+                <div class="step-number">
+
+                    1
+
+                </div>
+
+                <div>
+
+                    Contact our customer support team.
+
+                </div>
+
+            </div>
+
+            <div class="policy-step">
+
+                <div class="step-number">
+
+                    2
+
+                </div>
+
+                <div>
+
+                    Provide your order number and vehicle details.
+
+                </div>
+
+            </div>
+
+            <div class="policy-step">
+
+                <div class="step-number">
+
+                    3
+
+                </div>
+
+                <div>
+
+                    Include photographs of the product if applicable.
+
+                </div>
+
+            </div>
+
+            <div class="policy-step">
+
+                <div class="step-number">
+
+                    4
+
+                </div>
+
+                <div>
+
+                    Wait for return approval before sending the item.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ======================================================
+                        NEED HELP
+    ======================================================= -->
+
+    <section class="request-part-section">
+
+        <div class="request-part-content">
+
+            <h2>
+
+                Need Assistance?
+
+            </h2>
+
+            <p>
+
+                Our customer support team is available to help with returns,
+                exchanges and warranty enquiries.
+
+            </p>
+
+            <div class="request-buttons">
+
+                <a
+                    href="{% url 'parts:contact' %}"
+                    class="shop-btn">
+
+                    Contact Us
+
+                </a>
+
+                <a
+                    href="{% url 'parts:faqs' %}"
+                    class="request-outline-btn">
+
+                    View FAQs
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

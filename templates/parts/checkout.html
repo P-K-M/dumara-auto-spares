@@ -1,0 +1,1277 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="checkout-page">
+
+    <div class="premium-page-header">
+
+        <div class="premium-header-content">
+
+            <div class="premium-header-text">
+
+                <span class="premium-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    Secure Checkout
+                </span>
+
+                <h1>Complete Your <span>Order</span></h1>
+
+                <p>
+                    Secure payment, fast delivery and genuine auto spare parts
+                    delivered across Kenya.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="checkout-layout">
+
+        <!-- LEFT SIDE -->
+        <div class="checkout-main">
+
+            <!-- CUSTOMER DETAILS -->
+            <div class="checkout-card">
+
+                <h3>Customer Details</h3>
+
+                <div class="form-row">
+
+                    <input
+                        id="first_name"
+                        value="{{ request.user.first_name }}"
+                        placeholder="First Name"
+                        class="form-control"
+                        required>
+
+                    <input
+                        id="last_name"
+                        value="{{ request.user.last_name }}"
+                        placeholder="Last Name"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <input
+                    id="email"
+                    type="email"
+                    value="{{ request.user.email }}"
+                    placeholder="Email Address"
+                    class="form-control mt-15"
+                    required>
+
+                <input
+                    id="phone"
+                    placeholder="Phone Number (2547XXXXXXXX)"
+                    class="form-control mt-15"
+                    value="{{ request.user.profile.phone|default:'' }}"
+                >
+            </div>
+
+            <!-- DELIVERY -->
+            <div class="checkout-card">
+
+                <h3>Delivery Method</h3>
+
+<!--                <select-->
+<!--                    id="deliveryType"-->
+<!--                    onchange="toggleDelivery()"-->
+<!--                    class="checkout-select">-->
+
+<!--                    <option value="pickup">-->
+<!--                        Pickup / Fitment Station-->
+<!--                    </option>-->
+
+<!--                    <option value="delivery">-->
+<!--                        Home Delivery-->
+<!--                    </option>-->
+
+<!--                </select>-->
+
+                <select
+                    id="deliveryType"
+                    onchange="toggleDelivery()"
+                    class="checkout-select">
+
+                    <option value="delivery">
+                        Delivery
+                    </option>
+
+                    <option value="pickup">
+                        Pickup
+                    </option>
+
+                </select>
+
+                <!-- ================= DELIVERY INFORMATION ================= -->
+
+                <div
+                    id="deliveryInfo"
+                    class="delivery-option-info">
+
+                    <div class="delivery-info-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+
+                    <div>
+
+                        <strong>Home Delivery</strong>
+
+                        <p>
+                            Have your order delivered to your preferred location.
+                        </p>
+
+                        <span>
+                            Delivery fee: <strong>Calculated based on location</strong>
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= PICKUP INFORMATION ================= -->
+
+                <div
+                    id="pickupInfo"
+                    class="delivery-option-info pickup-info"
+                    style="display:none;">
+
+                    <div class="delivery-info-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+
+                    <div>
+
+                        <strong>Pickup</strong>
+
+                        <p>
+                            Collect your order from our designated pickup location.
+                        </p>
+
+                        <span>
+                            Pickup fee: <strong>FREE</strong>
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= DELIVERY ADDRESS ================= -->
+
+                <div
+                    id="addressBox"
+                    class="delivery-fields">
+
+                    <h3 class="section-title">
+                        Delivery Address
+                    </h3>
+
+                    <input
+                        id="address"
+                        placeholder="Enter delivery location"
+                        class="form-control">
+
+                    <input
+                        id="city"
+                        placeholder="City"
+                        class="form-control mt-15">
+
+                </div>
+
+                <!-- CITY -->
+<!--                <div id="cityBox">-->
+
+<!--                    <h3 class="section-title">-->
+<!--                        Select Your City-->
+<!--                    </h3>-->
+
+<!--                    <select-->
+<!--                        id="citySelect"-->
+<!--                        onchange="loadStations()"-->
+<!--                        class="checkout-select">-->
+
+<!--                        <option value="">-->
+<!--                            Select City-->
+<!--                        </option>-->
+
+<!--                        <option value="Nakuru">-->
+<!--                            Nakuru-->
+<!--                        </option>-->
+
+<!--                        <option value="Nairobi">-->
+<!--                            Nairobi-->
+<!--                        </option>-->
+
+<!--                    </select>-->
+
+<!--                </div>-->
+
+<!--                &lt;!&ndash; STATION &ndash;&gt;-->
+<!--                <div id="stationBox">-->
+
+<!--                    <h3 class="section-title">-->
+<!--                        Fitment Location (Optional)-->
+<!--                    </h3>-->
+
+<!--                    <select-->
+<!--                        id="station"-->
+<!--                        class="checkout-select">-->
+
+<!--                        <option value="">-->
+<!--                            Select Service Station-->
+<!--                        </option>-->
+
+<!--                    </select>-->
+
+<!--                </div>-->
+
+                <!-- ADDRESS -->
+                <div id="addressBox" style="display:none;">
+
+                    <h3 class="section-title">
+                        Delivery Address
+                    </h3>
+
+                    <input
+                        id="address"
+                        placeholder="Enter delivery location"
+                        class="form-control">
+
+                    <input
+                        id="city"
+                        placeholder="City"
+                        class="form-control mt-15">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="order-summary-card">
+
+            <h3>Order Summary</h3>
+
+            {% for item in items %}
+            <div class="summary-row">
+
+                <span>
+                    {{ item.part.name }} x {{ item.qty }}
+                </span>
+
+                <span>
+                    KES {{ item.subtotal }}
+                </span>
+
+            </div>
+            {% endfor %}
+
+            <hr>
+
+            <div class="summary-row">
+
+                <span>Subtotal</span>
+
+                <span>
+                    KES <span id="subtotal">{{ total }}</span>
+                </span>
+
+            </div>
+
+            <div class="summary-row">
+
+<!--                <span>Delivery Fee</span>-->
+
+<!--                <span>-->
+<!--                    KES <span id="deliveryFee">0</span>-->
+<!--                </span>-->
+             <span>
+                Delivery fee:
+                <strong>To be calculated based on location</strong>
+            </span>
+
+            </div>
+
+            <hr>
+
+            <div class="summary-total">
+
+                <span>Total</span>
+
+                <span>
+                    KES <span id="grandTotal">{{ total }}</span>
+                </span>
+
+            </div>
+
+            <!-- PAYMENT -->
+
+            <h3 class="payment-title">
+                Payment Method
+            </h3>
+
+            <select
+                id="paymentMethod"
+                onchange="updatePaymentUI()"
+                class="checkout-select">
+
+                <option value="mpesa">
+                    M-Pesa
+                </option>
+
+                <option value="cod">
+                    Pay on Delivery
+                </option>
+
+            </select>
+
+            <div id="paymentNote" class="payment-note">
+
+            </div>
+
+            <div id="mpesaPaymentSection" class="mpesa-payment-section">
+
+                <label class="section-label">
+                    M-Pesa Payment Number
+                </label>
+
+                <input
+                    id="mpesa_phone"
+                    class="form-control"
+                    placeholder="Enter mpesa phone number">
+
+                <small class="payment-help">
+                If the payment will be made using a different M-Pesa number,
+                enter it here. Otherwise leave blank and we will use the
+                customer phone number above.
+                </small>
+
+            </div>
+
+            <div class="secure-checkout">
+                🔒 Secure Checkout
+            </div>
+
+            <div class="payment-status-card">
+
+            <div class="payment-status-label">
+                Payment Status
+            </div>
+
+            <div id="paymentStatusBadge"
+                 class="payment-status-badge status-not-started">
+
+                ● Not Started
+
+            </div>
+
+        </div>
+
+        <button
+            onclick="payNow()"
+            id="payBtn"
+            class="checkout-btn">
+
+            Confirm & Pay
+
+        </button>
+
+        <div id="paymentActions" class="payment-action-grid">
+
+            <button
+                onclick="verifyPayment()"
+                id="verifyBtn"
+                class="secondary-btn"
+                disabled>
+
+                Verify Payment
+
+            </button>
+
+            <button
+                onclick="completePayment()"
+                id="completeBtn"
+                class="success-btn"
+                disabled>
+
+                Complete Order
+
+            </button>
+
+            <button
+                onclick="cancelPayment()"
+                id="cancelBtn"
+                class="danger-btn"
+                disabled>
+
+                Cancel Payment
+
+            </button>
+
+        </div>
+
+            <!-- ALTERNATIVE PAYMENT -->
+
+            <!-- =====================================
+                 PAYBILL PAYMENT
+            ===================================== -->
+
+            <div class="alternative-payment">
+
+                <button
+                    type="button"
+                    class="alt-payment-toggle"
+                    onclick="togglePaybillInstructions()">
+
+                    <span id="paybillArrow">▼</span>
+
+                    Pay Using M-Pesa Paybill
+
+                </button>
+
+
+                <div
+                    id="paybillInstructions"
+                    class="pochi-content">
+
+                    <div class="pochi-number-box">
+
+                        <div class="pochi-label">
+                            Paybill Number
+                        </div>
+
+                        <div class="pochi-number">
+                            522522
+                        </div>
+
+                    </div>
+
+
+                    <div class="pochi-number-box">
+
+                        <div class="pochi-label">
+                            Account Number
+                        </div>
+
+                        <div class="pochi-number">
+                            498003
+                        </div>
+
+                    </div>
+
+
+<!--                    <div class="pochi-number-box">-->
+
+<!--                        <div class="pochi-label">-->
+<!--                            Amount to Pay-->
+<!--                        </div>-->
+
+<!--                        <div class="pochi-number">-->
+<!--                            KES <span id="paybillAmount">{{ total }}</span>-->
+<!--                        </div>-->
+
+<!--                    </div>-->
+
+
+                    <div class="pochi-steps">
+
+                        <div class="payment-step">
+
+                            <span>1</span>
+
+                            Open M-Pesa on your phone.
+
+                        </div>
+
+
+                        <div class="payment-step">
+
+                            <span>2</span>
+
+                            Select <strong>Lipa na M-Pesa</strong>.
+
+                        </div>
+
+
+                        <div class="payment-step">
+
+                            <span>3</span>
+
+                            Select <strong>Paybill</strong>.
+
+                        </div>
+
+
+                        <div class="payment-step">
+
+                            <span>4</span>
+
+                            Enter Paybill Number:
+                            <strong>522522</strong>
+
+                        </div>
+
+
+                        <div class="payment-step">
+
+                            <span>5</span>
+
+                            Enter Account Number:
+                            <strong>498003</strong>
+
+                        </div>
+
+
+                        <div class="payment-step">
+
+                            <span>6</span>
+
+                            Enter the amount shown above.
+
+                        </div>
+
+
+                        <div class="payment-step">
+
+                            <span>7</span>
+
+                            Enter your M-Pesa PIN and complete payment.
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TRANSACTION CODE -->
+
+<!--                    <div class="paybill-transaction">-->
+
+<!--                        <label class="section-label">-->
+
+<!--                            M-Pesa Transaction Code-->
+
+<!--                        </label>-->
+
+<!--                        <input-->
+<!--                            type="text"-->
+<!--                            id="paybill_transaction"-->
+<!--                            class="form-control"-->
+<!--                            placeholder="Enter transaction code">-->
+
+<!--                        <small class="payment-help">-->
+
+<!--                            Enter the transaction code from your M-Pesa-->
+<!--                            confirmation message after payment.-->
+
+<!--                        </small>-->
+
+<!--                    </div>-->
+
+
+                    <div class="pochi-note">
+
+                        <strong>Important:</strong>
+
+                        Please make sure you use
+
+                        <strong>522522</strong>
+
+                        as the Paybill number and
+
+                        <strong>498003</strong>
+
+                        as the account number.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="alternative-payment">
+
+                <button
+                    type="button"
+                    class="alt-payment-toggle"
+                    onclick="togglePochiInstructions()">
+
+                    <span id="pochiArrow">▼</span>
+                    Pay Using Pochi La Biashara
+                </button>
+
+                <div
+                    id="pochiInstructions"
+                    class="pochi-content">
+
+                    <div class="pochi-number-box">
+
+                        <div class="pochi-label">
+                            Pochi La Biashara Number
+                        </div>
+
+                        <div class="pochi-number">
+                            0713382050
+                        </div>
+
+                    </div>
+
+                    <div class="pochi-steps">
+
+                        <div class="payment-step">
+                            <span>1</span>
+                            Open M-Pesa on your phone
+                        </div>
+
+                        <div class="payment-step">
+                            <span>2</span>
+                            Select <strong>Pochi La Biashara</strong>
+                        </div>
+
+                        <div class="payment-step">
+                            <span>3</span>
+                            Enter the Pochi Number:
+                            <strong>0713382050</strong>
+                        </div>
+
+                        <div class="payment-step">
+                            <span>4</span>
+                            Enter the amount shown above
+                        </div>
+
+                        <div class="payment-step">
+                            <span>5</span>
+                            Enter your M-Pesa PIN
+                        </div>
+
+                        <div class="payment-step">
+                            <span>6</span>
+                            Complete the payment and keep the transaction code
+                        </div>
+
+                    </div>
+
+                    <div class="pochi-note">
+
+                        <strong>Important:</strong>
+
+                        If you pay using Pochi La Biashara,
+                        save the M-Pesa transaction code.
+                        You may need it later to verify payment.
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+            <div class="trust-badges">
+
+                <div>✓ Genuine Parts</div>
+                <div>✓ Secure Payments</div>
+                <div>✓ Fast Delivery</div>
+
+            </div>
+
+        </div>
+
+<!--        <div class="checkout-main">-->
+<!--            Cart Items-->
+<!--        </div>-->
+
+<!--        <div class="order-summary-card">-->
+<!--            Summary-->
+<!--        </div>-->
+
+    </div>
+
+</div>
+
+<script>
+
+function showPaymentButtons() {
+
+    document.getElementById('paymentActions').innerHTML = `
+
+        <div class="payment-action-grid">
+
+            <button
+                class="secondary-btn"
+                onclick="window.location='/payment-status/'">
+
+                Verify Payment
+
+            </button>
+
+            <button
+                class="danger-btn"
+                onclick="cancelPayment()">
+
+                Cancel
+
+            </button>
+
+            <button
+                class="success-btn"
+                id="completeBtn"
+                onclick="completePayment()">
+
+                Complete
+
+            </button>
+
+        </div>
+
+    `;
+}
+
+function toggleDelivery() {
+
+    const type =
+        document.getElementById('deliveryType').value;
+
+    const deliveryInfo =
+        document.getElementById('deliveryInfo');
+
+    const pickupInfo =
+        document.getElementById('pickupInfo');
+
+    const addressBox =
+        document.getElementById('addressBox');
+
+    const stationBox =
+        document.getElementById('stationBox');
+
+    const cityBox =
+        document.getElementById('cityBox');
+
+    const feeEl =
+        document.getElementById('deliveryFee');
+
+    const subtotal =
+        parseFloat(
+            document.getElementById('subtotal').innerText
+        ) || 0;
+
+
+    /* ======================================================
+       DELIVERY
+    ====================================================== */
+
+    if (type === "delivery") {
+
+        deliveryInfo.style.display = "flex";
+
+        pickupInfo.style.display = "none";
+
+        addressBox.style.display = "block";
+
+        cityBox.style.display = "none";
+
+        stationBox.style.display = "none";
+
+
+        feeEl.innerText = "300";
+
+        document.getElementById('grandTotal').innerText =
+            subtotal + 300;
+
+    }
+
+
+    /* ======================================================
+       PICKUP
+    ====================================================== */
+
+    else {
+
+        deliveryInfo.style.display = "none";
+
+        pickupInfo.style.display = "flex";
+
+        addressBox.style.display = "none";
+
+        cityBox.style.display = "none";
+
+        stationBox.style.display = "none";
+
+
+        feeEl.innerText = "0";
+
+        document.getElementById('grandTotal').innerText =
+            subtotal;
+
+    }
+
+}
+
+
+// // ================= DELIVERY =================
+//
+// function toggleDelivery() {
+//
+//     const type = document.getElementById('deliveryType').value;
+//
+//     const stationBox = document.getElementById('stationBox');
+//     const cityBox = document.getElementById('cityBox');
+//     const addressBox = document.getElementById('addressBox');
+//
+//     const feeEl = document.getElementById('deliveryFee');
+//
+//     const subtotal = parseFloat(
+//         document.getElementById('subtotal').innerText
+//     );
+//
+//     let deliveryFee = 0;
+//
+//     if (type === "delivery") {
+//
+//         stationBox.style.display = "none";
+//         cityBox.style.display = "none";
+//         addressBox.style.display = "block";
+//
+//         deliveryFee = 300;
+//
+//     } else {
+//
+//         stationBox.style.display = "block";
+//         cityBox.style.display = "block";
+//         addressBox.style.display = "none";
+//
+//     }
+//
+//     feeEl.innerText = deliveryFee;
+//
+//     document.getElementById('grandTotal').innerText =
+//         subtotal + deliveryFee;
+// }
+
+
+// ================= PAYMENT UI =================
+
+function updatePaymentUI() {
+
+    const method =
+        document.getElementById('paymentMethod').value;
+
+    const btn =
+        document.getElementById('payBtn');
+
+    const note =
+        document.getElementById('paymentNote');
+
+    const mpesaSection =
+        document.getElementById('mpesaPaymentSection');
+
+    if (method === "cod") {
+
+        mpesaSection.style.display = "none";
+
+        btn.innerText = "Place Order";
+
+        note.style.borderLeftColor = "#28a745";
+
+        note.innerHTML = `
+
+            <div class="payment-header">
+                🚚 Pay on Delivery
+            </div>
+
+            <div class="payment-subtitle">
+                Place your order now and pay when it is delivered.
+            </div>
+
+            <div class="payment-step">
+                <span>1</span>
+                Place your order
+            </div>
+
+            <div class="payment-step">
+                <span>2</span>
+                Receive order confirmation
+            </div>
+
+            <div class="payment-step">
+                <span>3</span>
+                We prepare and dispatch your items
+            </div>
+
+            <div class="payment-step">
+                <span>4</span>
+                Pay upon delivery
+            </div>
+
+            <div class="payment-success">
+
+                <strong>What happens next:</strong>
+
+                <ul>
+                    <li>Order confirmed by our team</li>
+                    <li>Fast processing and dispatch</li>
+                    <li>Payment collected upon delivery</li>
+                </ul>
+
+            </div>
+
+        `;
+
+    } else {
+
+        mpesaSection.style.display = "block";
+
+        btn.innerText = "Confirm & Pay";
+
+        note.style.borderLeftColor = "#d4af37";
+
+        note.innerHTML = `
+
+            <div class="payment-header">
+                📲 M-Pesa Payment
+            </div>
+
+            <div class="payment-subtitle">
+                Secure mobile payment via M-Pesa.
+            </div>
+
+            <div class="payment-step">
+                <span>1</span>
+                Click Confirm & Pay
+            </div>
+
+            <div class="payment-step">
+                <span>2</span>
+                Enter the phone number to receive the STK Push
+            </div>
+
+            <div class="payment-step">
+                <span>3</span>
+                Approve the payment on your phone
+            </div>
+
+            <div class="payment-step">
+                <span>4</span>
+                Click Complete after payment
+            </div>
+
+            <div class="payment-success">
+
+                <strong>After payment:</strong>
+
+                <ul>
+                    <li>Order confirmed instantly</li>
+                    <li>Receipt sent automatically</li>
+                    <li>Processing begins immediately</li>
+                </ul>
+
+            </div>
+
+        `;
+    }
+}
+
+function togglePaybillInstructions() {
+
+    const content =
+        document.getElementById('paybillInstructions');
+
+    const arrow =
+        document.getElementById('paybillArrow');
+
+    if (content.style.display === "block") {
+
+        content.style.display = "none";
+
+        arrow.innerText = "▼";
+
+    } else {
+
+        content.style.display = "block";
+
+        arrow.innerText = "▲";
+
+    }
+}
+
+// ================= POCHI TOGGLE =================
+
+function togglePochiInstructions() {
+
+    const content =
+        document.getElementById('pochiInstructions');
+
+    const arrow =
+        document.getElementById('pochiArrow');
+
+    if (content.style.display === "block") {
+
+        content.style.display = "none";
+
+        arrow.innerText = "▼";
+
+    } else {
+
+        content.style.display = "block";
+
+        arrow.innerText = "▲";
+
+    }
+}
+
+
+// ================= LOAD STATIONS =================
+
+async function loadStations() {
+
+    const city =
+        document.getElementById('citySelect').value;
+
+    const stationEl =
+        document.getElementById('station');
+
+    if (!city) {
+
+        stationEl.innerHTML =
+            '<option value="">Select Service Station</option>';
+
+        return;
+    }
+
+    stationEl.innerHTML =
+        "<option>Loading...</option>";
+
+    try {
+
+        const res =
+            await fetch(`/api/stations/?city=${city}`);
+
+        const data =
+            await res.json();
+
+        stationEl.innerHTML =
+            '<option value="">Select Service Station</option>';
+
+        data.forEach(s => {
+
+            stationEl.innerHTML += `
+                <option value="${s.name}">
+                    ${s.name} (${s.city})
+                </option>
+            `;
+        });
+
+    } catch (err) {
+
+        console.error(err);
+
+        stationEl.innerHTML =
+            "<option>Error loading stations</option>";
+    }
+}
+
+
+// ================= PAYMENT =================
+
+function setPaymentStatus(status, text) {
+
+    const badge =
+        document.getElementById(
+            'paymentStatusBadge'
+        );
+
+    badge.className =
+        `payment-status-badge ${status}`;
+
+    badge.innerHTML =
+        `● ${text}`;
+}
+
+
+function enablePaymentActions() {
+
+    document.getElementById(
+        'verifyBtn'
+    ).disabled = false;
+
+    document.getElementById(
+        'completeBtn'
+    ).disabled = false;
+
+    document.getElementById(
+        'cancelBtn'
+    ).disabled = false;
+
+    document.getElementById(
+        'payBtn'
+    ).disabled = true;
+
+}
+
+async function payNow() {
+
+    const method =
+        document.getElementById('paymentMethod').value;
+
+    const phone =
+        document.getElementById('phone').value;
+
+    const paymentPhone =
+        document.getElementById('mpesa_phone').value || phone;
+
+    const deliveryType =
+        document.getElementById('deliveryType').value;
+
+    const station =
+        document.getElementById('station').value;
+
+    const address =
+        document.getElementById('address').value;
+
+    const citySelected =
+        document.getElementById('citySelect').value;
+
+    const manualCity =
+        document.getElementById('city').value;
+
+    const total =
+        document.getElementById('grandTotal').innerText;
+
+    if (!phone) {
+
+        alert("Enter phone number");
+
+        return;
+    }
+
+    if (
+        deliveryType === "delivery"
+        && !address
+    ) {
+
+        alert("Enter delivery address");
+
+        return;
+    }
+
+    const res = await fetch('/api/pay/', {
+
+        method: 'POST',
+
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCSRFToken()
+        },
+
+        body: JSON.stringify({
+
+            first_name: firstName,
+
+            last_name: lastName,
+
+            email: email,
+
+            phone,
+
+            payment_phone: paymentPhone,
+
+            payment_method: method,
+
+            delivery_type: deliveryType,
+
+            station,
+
+            address,
+
+            city:
+                deliveryType === "delivery"
+                ? manualCity
+                : citySelected,
+
+            total
+
+        })
+
+    });
+
+    const data = await res.json();
+
+    if (method === "cod") {
+
+        alert("Order placed successfully ✅");
+
+    } else {
+
+        enablePaymentActions();
+
+        setPaymentStatus(
+            'status-awaiting',
+            'Awaiting Payment'
+        );
+
+        showToast(
+            "STK Push sent to your phone."
+        );
+
+    }
+
+}
+
+function showToast(message){
+
+    const toast =
+        document.createElement('div');
+
+    toast.className =
+        'custom-toast';
+
+    toast.innerText =
+        message;
+
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+
+        toast.classList.add('show');
+
+    }, 50);
+
+    setTimeout(() => {
+
+        toast.remove();
+
+    }, 3000);
+
+}
+
+
+// ================= CSRF =================
+
+function getCSRFToken() {
+
+    return document
+        .querySelector('[name=csrfmiddlewaretoken]')
+        .value;
+}
+
+
+// ================= INIT =================
+
+window.onload = () => {
+
+    document.getElementById('citySelect').value =
+        "Nakuru";
+
+    loadStations();
+
+    updatePaymentUI();
+};
+
+</script>
+
+{% endblock %}

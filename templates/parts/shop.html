@@ -1,0 +1,511 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<!-- ================= PAGE HEADER ================= -->
+
+<section class="shop-page-header">
+
+    <div class="container">
+
+        <div class="shop-header-badge">
+
+            <i class="fas fa-cogs"></i>
+
+            Auto Parts Marketplace
+
+        </div>
+
+        <h1
+            class="page-title"
+            id="shopPageTitle"
+        >
+            Find the Right <span>Part</span>
+        </h1>
+
+        <p
+            class="page-subtitle"
+            id="shopPageSubtitle"
+        >
+            Browse genuine OEM and quality aftermarket auto parts
+            for your vehicle.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= SHOP BY VEHICLE ================= -->
+
+<section class="shop-vehicle-section">
+
+    <div class="container">
+
+        <div class="vehicle-card">
+
+            <div class="vehicle-card-header">
+
+                <div class="vehicle-card-icon">
+
+                    <i class="fas fa-car-side"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Shop By Vehicle</h2>
+
+                    <p>
+                        Select your vehicle to find compatible spare parts.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="vehicle-grid">
+
+                <select
+                    id="make"
+                    onchange="loadModels(); updateVehicleSummary(); searchParts();"
+                >
+                    <option value="">Select Make</option>
+                </select>
+
+                <select
+                    id="model"
+                    onchange="loadYears(); updateVehicleSummary(); searchParts();"
+                >
+                    <option value="">Select Model</option>
+                </select>
+
+                <select
+                    id="year"
+                    onchange="loadEngines(); updateVehicleSummary(); searchParts();"
+                >
+                    <option value="">Select Year</option>
+                </select>
+
+                <select
+                    id="engine"
+                    onchange="updateVehicleSummary(); searchParts();"
+                >
+                    <option value="">Select Engine</option>
+                </select>
+
+                <!-- Category Dropdown -->
+
+                <select
+                    id="category"
+                    onchange="searchParts();"
+                >
+                    <option value="">All Categories</option>
+                </select>
+
+                <!-- Searchable Part Name -->
+
+                <div class="part-search-wrapper">
+
+                    <input
+                        type="text"
+                        id="partSearch"
+                        placeholder="Search part name..."
+                        autocomplete="off"
+                        oninput="searchParts();"
+                    >
+
+                    <i class="fas fa-search"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= ACTIVE VEHICLE ================= -->
+
+<section class="container">
+
+    <div
+        id="activeVehicleSummary"
+        class="active-vehicle-summary"
+        style="display:none;"
+    ></div>
+
+</section>
+
+<!-- ================= SHOP SECTION ================= -->
+
+<section class="homepage-section shop-page-wrapper">
+
+    <div class="container">
+
+        <div class="shop-layout">
+
+            <!-- ================= SIDEBAR ================= -->
+
+            <aside class="shop-sidebar">
+
+                <!-- CATEGORIES -->
+
+                <div class="sidebar-widget">
+
+                    <h3>Categories</h3>
+
+                    <ul class="sidebar-links">
+
+                        {% for cat in categories %}
+
+                        <li>
+
+                            <a href="{% url 'parts:category' cat.slug %}">
+                                {{ cat.name }}
+                            </a>
+
+                        </li>
+
+                        {% empty %}
+
+                        <li>No categories available.</li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+                <!-- PRICE RANGE -->
+
+                <div class="sidebar-widget">
+
+                    <h3>Price Range</h3>
+
+                    <div class="price-filter">
+
+                        <input
+                            type="number"
+                            id="minPrice"
+                            placeholder="Min"
+                            oninput="searchParts()"
+                        >
+
+                        <input
+                            type="number"
+                            id="maxPrice"
+                            placeholder="Max"
+                            oninput="searchParts()"
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- BRANDS -->
+
+                <div class="sidebar-widget">
+
+                    <h3>Brands</h3>
+
+                    <div class="sidebar-checkboxes">
+
+                        {% for brand in brands %}
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                class="brand-filter"
+                                value="{{ brand.id }}"
+                                onchange="searchParts()"
+                            >
+
+                            {{ brand.name }}
+
+                        </label>
+
+                        {% empty %}
+
+                        <p>No brands available.</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <!-- CONDITIONS -->
+
+                {% if conditions %}
+
+                <div class="sidebar-widget">
+
+                    <h3>Condition</h3>
+
+                    <div class="sidebar-checkboxes">
+
+                        {% for condition in conditions %}
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                class="condition-filter"
+                                value="{{ condition }}"
+                                onchange="searchParts()"
+                            >
+
+                            {{ condition }}
+
+                        </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+                <!-- SELECTED VEHICLE -->
+
+                <div class="sidebar-widget">
+
+                    <h3>Selected Vehicle</h3>
+
+                    <p id="sidebarVehicleSummary">
+                        No vehicle selected
+                    </p>
+
+                </div>
+
+            </aside>
+
+            <!-- ================= MAIN CONTENT ================= -->
+
+            <main class="shop-content">
+
+                <div class="section-header">
+
+                    <h2 class="homepage-title">
+                        Available Parts
+                    </h2>
+
+                </div>
+
+                <!-- PRODUCTS GRID -->
+
+                <!-- IMPORTANT:
+                     Using the SAME class as all_parts.html
+                     so products keep identical appearance
+                -->
+
+                <div id="results" class="grid"></div>
+
+                <!-- PAGINATION -->
+
+                <div id="pagination" class="pagination"></div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+        REQUEST A PART CTA
+========================================== -->
+
+<section class="request-part-section">
+
+    <div class="container">
+
+        <div class="request-part-content">
+
+            <h2>Can't Find Your Part?</h2>
+
+            <p>
+                Contact our team and we'll help you source the exact part
+                for your vehicle.
+            </p>
+
+            <div class="request-buttons">
+
+                <a href="{% url 'parts:request_part' %}"
+                   class="request-btn">
+                    Request A Part
+                </a>
+
+                <a href="{% url 'parts:shop' %}"
+                   class="request-outline-btn">
+                    Browse Inventory
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= OPTIONAL SHOP LAYOUT FIXES ================= -->
+
+<style>
+
+    /* ================= SHOP LAYOUT ================= */
+
+    .shop-layout{
+        display:grid;
+        grid-template-columns:280px 1fr;
+        gap:30px;
+        align-items:start;
+    }
+
+    .shop-content{
+        min-width:0;
+    }
+
+    /* ================= SIDEBAR ================= */
+
+    .shop-sidebar{
+        position:sticky;
+        top:20px;
+    }
+
+    .sidebar-widget{
+        background:#ffffff;
+        padding:22px;
+        border-radius:16px;
+        margin-bottom:18px;
+        border:1px solid rgba(212,175,55,0.15);
+        box-shadow:
+            0 8px 24px rgba(0,0,0,0.06);
+        transition:0.3s;
+    }
+
+    .sidebar-widget:hover{
+        transform:translateY(-2px);
+    }
+
+    .sidebar-widget h3{
+        color:#111;
+        font-size:18px;
+        font-weight:700;
+        margin-bottom:16px;
+        padding-bottom:10px;
+        border-bottom:2px solid #d4af37;
+    }
+
+    /* ================= SEARCH ================= */
+
+    .sidebar-search{
+        width:100%;
+        padding:12px;
+        border:1px solid #ddd;
+        border-radius:8px;
+        outline:none;
+    }
+
+    /* ================= SIDEBAR LINKS ================= */
+
+    .sidebar-links{
+        list-style:none;
+        padding:0;
+        margin:0;
+    }
+
+    .sidebar-links li{
+        margin-bottom:10px;
+    }
+
+    .sidebar-links a{
+        display:block;
+        padding:10px 12px;
+        border-radius:10px;
+        color:#111;
+        font-weight:500;
+        transition:0.25s;
+    }
+
+    .sidebar-links a:hover{
+        background:#d4af37;
+        color:#000;
+    }
+
+    /* ================= CHECKBOXES ================= */
+
+    .sidebar-checkboxes{
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .sidebar-checkboxes label{
+        padding:8px 10px;
+        border-radius:10px;
+        transition:0.25s;
+        cursor:pointer;
+    }
+
+    .sidebar-checkboxes label:hover{
+        background:#f7f7f7;
+    }
+
+    #sidebarVehicleSummary{
+        background:#000;
+        color:#d4af37;
+        padding:14px;
+        border-radius:12px;
+        font-weight:600;
+        text-align:center;
+    }
+
+    /* ================= PRICE FILTER ================= */
+
+    .price-filter{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+    }
+
+    .price-filter input{
+        width:100%;
+        padding:10px;
+        border:1px solid #ddd;
+        border-radius:8px;
+    }
+
+    /* ================= KEEP SAME PRODUCT APPEARANCE ================= */
+
+    .grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fill, minmax(250px,1fr));
+        gap:24px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:992px){
+
+        .shop-layout{
+            grid-template-columns:1fr;
+        }
+
+        .shop-sidebar{
+            position:relative;
+            top:0;
+        }
+
+    }
+
+</style>
+
+{% endblock %}

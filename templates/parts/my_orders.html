@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="my-orders-page">
+
+    <h1 class="my-orders-title">
+        My Orders
+    </h1>
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="order-card">
+
+            <div class="order-top">
+
+                <div>
+
+                    <h3>
+                        {{ order.invoice_number }}
+                    </h3>
+
+                    <p>
+                        Placed on
+                        {{ order.created_at|date:"M d, Y" }}
+                    </p>
+
+                </div>
+
+                <div class="order-total">
+
+                    <small>
+                        Total Amount
+                    </small>
+
+                    <strong>
+                        KES {{ order.total }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="order-middle">
+
+                <span>Status</span>
+
+                <span class="status-badge">
+                    {{ order.status }}
+                </span>
+
+            </div>
+
+            <div class="order-actions">
+
+                <a
+                    href="{% url 'order_detail' order.id %}"
+                    class="track-btn"
+                >
+                    View Details
+                </a>
+
+                <a
+                    href="{% url 'track_order' %}?invoice={{ order.invoice_number }}"
+                    class="track-btn"
+                >
+                    Track Order
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-orders">
+
+            <div class="empty-icon">
+                📦
+            </div>
+
+            <h3>
+                No Orders Yet
+            </h3>
+
+            <p>
+                You haven't placed any orders yet.
+            </p>
+
+            <a
+                href="{% url 'parts:shop' %}"
+                class="shop-btn"
+            >
+                Shop Parts
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

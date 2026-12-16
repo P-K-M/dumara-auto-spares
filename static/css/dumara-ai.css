@@ -1,0 +1,491 @@
+/* Dumara AI-first homepage. Scoped to .dumara-ai-home to protect existing pages. */
+.dumara-ai-home{--da-bg:#090a0c;--da-panel:#121519;--da-panel2:#191e23;--da-gold:#d4af37;--da-gold-light:#f5d77a;--da-red:#d91c1c;--da-muted:#a9b0b8;color:#f7f7f7;background:#090a0c;overflow:hidden}
+.dumara-ai-home .container{max-width:1320px}
+.ai-hero{position:relative;padding:76px 0 68px;background:radial-gradient(ellipse at 14% 15%,rgba(217,28,28,.13),transparent 36%),linear-gradient(135deg,#08090b 0%,#111519 58%,#08090b 100%);isolation:isolate}
+.ai-hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+.ai-hero-glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none}.ai-hero-glow-one{width:260px;height:260px;background:rgba(212,175,55,.10);right:8%;top:5%}.ai-hero-glow-two{width:220px;height:220px;background:rgba(217,28,28,.10);left:0;bottom:4%}
+.ai-hero-inner{position:relative}.ai-intro{max-width:850px;margin:0 auto 34px;text-align:center}.ai-eyebrow,.ai-section-kicker{display:inline-flex;align-items:center;gap:9px;color:var(--da-gold-light);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.ai-live-dot,.ai-status span{width:7px;height:7px;border-radius:50%;background:#39c477;box-shadow:0 0 12px rgba(57,196,119,.7)}
+.ai-intro h1{margin:18px auto 14px;max-width:850px;color:#fff;font-size:clamp(36px,5vw,62px);line-height:1.06;letter-spacing:-2px;font-weight:800}.ai-intro h1 span{color:var(--da-gold-light)}.ai-intro>p{max-width:720px;margin:0 auto;color:#bdc3c9;font-size:17px;line-height:1.7}.ai-proof-points{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 24px;margin-top:22px}.ai-proof-points span{color:#d4d8dc;font-size:12px}.ai-proof-points i{color:var(--da-gold);margin-right:6px}
+.ai-workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(285px,.8fr);max-width:1120px;margin:0 auto;border:1px solid rgba(212,175,55,.35);border-radius:20px;overflow:hidden;background:rgba(15,18,21,.96);box-shadow:0 24px 80px rgba(0,0,0,.45),0 0 45px rgba(212,175,55,.06)}.ai-workspace-main{padding:25px 27px 20px;min-width:0}.ai-workspace-heading{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.09)}.ai-assistant-mark,.ai-message-avatar{display:grid;place-items:center;flex:0 0 auto;border-radius:12px;color:#101010;background:linear-gradient(135deg,var(--da-gold-light),var(--da-gold));width:42px;height:42px}.ai-workspace-heading h2{margin:0;color:#fff;font-size:17px}.ai-workspace-heading p{margin:3px 0 0;color:#929ba4;font-size:11px}.ai-status{display:inline-flex;align-items:center;gap:7px;margin-left:auto;color:#aab3bb;font-size:10px;white-space:nowrap}.ai-status span{width:6px;height:6px}
+.ai-conversation{min-height:190px;max-height:380px;overflow:auto;padding:22px 2px 12px;scroll-behavior:smooth}.ai-message{display:flex;align-items:flex-start;gap:10px;margin-bottom:15px}.ai-message-avatar{width:28px;height:28px;border-radius:9px;font-size:11px}.ai-message-bubble{max-width:100%;padding:13px 15px;border:1px solid rgba(255,255,255,.08);border-radius:4px 13px 13px 13px;background:#1b2025;color:#e9edf0;font-size:13px;line-height:1.6}.ai-message-bubble strong{display:block;margin-bottom:4px;color:#fff}.ai-message-bubble p{margin:0;color:#d1d6da}.ai-message-bubble small{display:block;margin-top:9px;color:#a9b0b8;font-size:10px;line-height:1.5}.ai-message-user{justify-content:flex-end}.ai-message-user .ai-message-bubble{border-color:rgba(212,175,55,.25);border-radius:13px 4px 13px 13px;background:rgba(212,175,55,.12)}.ai-message-user .ai-message-bubble p{color:#fff}.ai-prompt-label{margin:7px 0 9px;color:#858f99;font-size:9px;font-weight:800;letter-spacing:1.6px}.ai-prompt-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}.ai-prompt-chip{padding:8px 11px;border:1px solid rgba(212,175,55,.25);border-radius:30px;background:transparent;color:#e7d9a9;font-size:10px;cursor:pointer;transition:.2s}.ai-prompt-chip:hover{border-color:var(--da-gold);background:rgba(212,175,55,.1)}.ai-composer{display:flex;align-items:flex-end;gap:10px;padding:10px;border:1px solid rgba(255,255,255,.13);border-radius:13px;background:#090c0f}.ai-composer:focus-within{border-color:var(--da-gold);box-shadow:0 0 0 3px rgba(212,175,55,.08)}.ai-composer textarea{flex:1;min-width:0;resize:vertical;min-height:42px;max-height:110px;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:13px;line-height:1.5}.ai-composer textarea::placeholder{color:#7f8992}.ai-composer button{display:grid;place-items:center;width:39px;height:39px;flex:0 0 auto;border:0;border-radius:10px;background:var(--da-gold);color:#101010;cursor:pointer}.ai-composer button:disabled{opacity:.5;cursor:wait}.ai-composer-footnote{display:flex;align-items:center;gap:6px;margin-top:9px;color:#78838d;font-size:9px}.ai-composer-footnote i{color:var(--da-gold)}
+.ai-workspace-aside{padding:28px 24px;background:linear-gradient(160deg,#191e23,#101316);border-left:1px solid rgba(255,255,255,.07)}.ai-aside-topline{color:var(--da-gold);font-size:9px;font-weight:800;letter-spacing:1.6px}.ai-workspace-aside h3{margin:12px 0 7px;color:#fff;font-size:23px;line-height:1.2}.ai-aside-description{margin:0;color:#9ca6af;font-size:12px;line-height:1.6}.ai-capability-list{display:grid;gap:18px;margin:25px 0}.ai-capability{display:flex;align-items:flex-start;gap:11px}.ai-capability-icon{display:grid;place-items:center;width:33px;height:33px;flex:0 0 auto;border:1px solid rgba(212,175,55,.25);border-radius:10px;color:var(--da-gold-light);background:rgba(212,175,55,.07)}.ai-capability strong{display:block;color:#f2f3f4;font-size:12px}.ai-capability small{display:block;margin-top:3px;color:#8f99a2;font-size:10px;line-height:1.45}.ai-request-link{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);color:var(--da-gold-light);font-size:11px;font-weight:700}.ai-data-note{display:flex;gap:8px;margin-top:15px;color:#7f8992;font-size:9px;line-height:1.5}.ai-data-note i{color:var(--da-gold);margin-top:2px}
+.ai-trust-section,.ai-how-section,.ai-brand-section{padding:76px 0;background:#0c0f12}.ai-section-heading{max-width:700px;margin:0 auto 35px;text-align:center}.ai-section-heading h2,.ai-how-layout h2,.ai-brand-heading h2{margin:12px 0;color:#fff;font-size:clamp(25px,3vw,36px);line-height:1.15;letter-spacing:-.7px}.ai-section-heading p,.ai-how-layout>div>p{margin:0;color:#9ba5ae;font-size:14px;line-height:1.7}.ai-trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.ai-trust-card{padding:25px;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:linear-gradient(145deg,#171c21,#111519)}.ai-trust-card>span{display:grid;place-items:center;width:43px;height:43px;border-radius:12px;background:rgba(212,175,55,.1);color:var(--da-gold-light);font-size:17px}.ai-trust-card h3{margin:18px 0 8px;color:#fff;font-size:16px}.ai-trust-card p{margin:0;color:#9ba5ae;font-size:12px;line-height:1.65}
+.ai-how-section{background:#111519}.ai-how-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}.ai-steps{display:grid;gap:0}.ai-step{display:flex;gap:19px;padding:17px 0;border-bottom:1px solid rgba(255,255,255,.09)}.ai-step:last-child{border-bottom:0}.ai-step>b{color:var(--da-gold);font-size:20px;font-weight:800}.ai-step strong{color:#fff;font-size:14px}.ai-step p{margin:5px 0 0;color:#9ba5ae;font-size:12px;line-height:1.55}
+.ai-brand-section{padding:58px 0;background:#090b0d}.ai-brand-heading{text-align:center;margin-bottom:26px}.ai-brand-heading h2{font-size:25px}.ai-brand-strip{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}.ai-brand-strip a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:104px;padding:14px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:#111519;transition:.2s}.ai-brand-strip a:hover{border-color:rgba(212,175,55,.5);transform:translateY(-2px)}.ai-brand-strip img{width:100%;height:42px;object-fit:contain;filter:grayscale(1) brightness(1.5);opacity:.85}.ai-brand-strip span{color:#aeb6bd;font-size:10px}.ai-final-cta{padding:45px 0;background:linear-gradient(100deg,#17140b,#211b0d 55%,#111519);border-top:1px solid rgba(212,175,55,.2)}.ai-final-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}.ai-final-cta h2{margin:8px 0;color:#fff;font-size:clamp(23px,3vw,32px)}.ai-final-cta p{margin:0;color:#b5b1a4;font-size:13px}.ai-final-actions{display:flex;flex-wrap:wrap;gap:10px}.ai-primary-button,.ai-secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;border-radius:8px;font-size:12px;font-weight:800}.ai-primary-button{background:var(--da-gold);color:#111}.ai-secondary-button{border:1px solid rgba(245,215,122,.5);color:#f5d77a}
+.ai-product-results{display:grid;gap:9px;margin-top:12px}.ai-product-result{display:grid;grid-template-columns:62px 1fr;gap:11px;padding:10px;border:1px solid rgba(212,175,55,.2);border-radius:11px;background:#101418}.ai-product-result img{width:62px;height:62px;object-fit:contain;border-radius:7px;background:#fff}.ai-product-result h4{margin:1px 0 3px;color:#fff;font-size:12px}.ai-product-result p{margin:0;color:#9ca6af;font-size:10px}.ai-product-result .ai-product-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.ai-product-meta span{padding:3px 6px;border-radius:4px;background:rgba(212,175,55,.09);color:#e8d89d;font-size:9px}.ai-empty-state{padding:12px;border:1px dashed rgba(255,255,255,.15);border-radius:10px;color:#aab2b9;font-size:11px;line-height:1.5}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.ai-workspace{grid-template-columns:1fr}.ai-workspace-aside{border-left:0;border-top:1px solid rgba(255,255,255,.07)}.ai-capability-list{grid-template-columns:repeat(2,1fr)}.ai-brand-strip{grid-template-columns:repeat(4,1fr)}.ai-how-layout{gap:35px}}
+@media(max-width:650px){.ai-hero{padding:48px 0 42px}.ai-intro{margin-bottom:24px}.ai-intro h1{letter-spacing:-1px}.ai-intro>p{font-size:14px}.ai-proof-points{gap:9px 13px}.ai-proof-points span{font-size:10px}.ai-workspace-main{padding:18px 14px 15px}.ai-workspace-heading{gap:9px}.ai-status{font-size:0}.ai-status span{width:7px;height:7px}.ai-conversation{min-height:165px}.ai-prompt-chips{gap:6px}.ai-prompt-chip{font-size:9px;padding:7px 9px}.ai-workspace-aside{padding:22px 18px}.ai-capability-list{grid-template-columns:1fr;gap:14px}.ai-trust-section,.ai-how-section{padding:52px 0}.ai-trust-grid{grid-template-columns:1fr}.ai-trust-card{padding:20px}.ai-how-layout{grid-template-columns:1fr;gap:22px}.ai-brand-strip{grid-template-columns:repeat(2,1fr)}.ai-final-cta-inner{align-items:flex-start;flex-direction:column}.ai-final-actions{width:100%}.ai-primary-button,.ai-secondary-button{flex:1}.ai-product-result{grid-template-columns:54px 1fr}.ai-product-result img{width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){.dumara-ai-home *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* DUMARA WHITE HOMEPAGE OVERRIDE */
+.dumara-ai-home {
+    color: #202020;
+    background: #ffffff;
+}
+
+.dumara-ai-home .ai-hero {
+    background:
+        radial-gradient(ellipse at 14% 15%, rgba(212,175,55,.10), transparent 38%),
+        linear-gradient(135deg, #ffffff 0%, #fafaf8 65%, #ffffff 100%);
+}
+
+.dumara-ai-home .ai-hero:before {
+    opacity: .045;
+    background-image:
+        linear-gradient(rgba(0,0,0,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,.12) 1px, transparent 1px);
+}
+
+.dumara-ai-home .ai-hero-glow { opacity: .12; }
+
+.dumara-ai-home .ai-intro h1 { color: #171717; }
+.dumara-ai-home .ai-intro p { color: #555b60; }
+
+.dumara-ai-home .ai-eyebrow,
+.dumara-ai-home .ai-section-kicker { color: #947014; }
+
+.dumara-ai-home .ai-workspace {
+    background: #121519;
+    color: #f7f7f7;
+}
+
+.dumara-ai-home .ai-trust-section,
+.dumara-ai-home .ai-brand-section { background: #ffffff; }
+
+.dumara-ai-home .ai-how-section { background: #f7f7f5; }
+
+.dumara-ai-home .ai-section-heading h2,
+.dumara-ai-home .ai-how-layout h2,
+.dumara-ai-home .ai-brand-heading h2 { color: #171717; }
+
+.dumara-ai-home .ai-section-heading p,
+.dumara-ai-home .ai-how-layout > div > p { color: #626262; }
+
+.dumara-ai-home .ai-trust-card {
+    background: #ffffff;
+    border: 1px solid #e9e6de;
+    box-shadow: 0 5px 20px rgba(0,0,0,.045);
+}
+
+.dumara-ai-home .ai-trust-card h3,
+.dumara-ai-home .ai-step strong { color: #202020; }
+
+.dumara-ai-home .ai-trust-card p,
+.dumara-ai-home .ai-step p { color: #626262; }
+
+.dumara-ai-home .ai-step { border-bottom-color: rgba(0,0,0,.10); }
+
+.dumara-ai-home .ai-brand-strip a {
+    background: #f7f7f5;
+    border: 1px solid #ece9e1;
+}
+
+.dumara-ai-home .ai-brand-strip span { color: #444444; }
+
+.dumara-ai-home .ai-final-cta {
+    background: linear-gradient(135deg, #f8f6ef, #ffffff);
+    border-top: 1px solid #eee9dc;
+    border-bottom: 1px solid #eee9dc;
+}
+
+.dumara-ai-home .ai-final-cta h2 { color: #171717; }
+.dumara-ai-home .ai-final-cta p { color: #555555; }
+
+.dumara-ai-home .ai-product-result { color: #f7f7f7; }
+
+
+
+/* DUMARA BRAND SECTION POLISH */
+.dumara-ai-home .ai-brand-section {
+    background: #ffffff;
+    padding: 68px 0;
+}
+
+.dumara-ai-home .ai-brand-heading {
+    margin-bottom: 34px;
+}
+
+.dumara-ai-home .ai-brand-heading h2 {
+    color: #171717;
+    font-size: clamp(26px, 3vw, 36px);
+}
+
+.dumara-ai-home .ai-brand-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.dumara-ai-home .ai-brand-strip a {
+    min-width: 0;
+    min-height: 142px;
+    padding: 20px 14px;
+    gap: 14px;
+    background: #ffffff;
+    border: 1px solid #e8e5dc;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.045);
+}
+
+.dumara-ai-home .ai-brand-strip a:hover {
+    background: #fffdf7;
+    border-color: #d4af37;
+    box-shadow: 0 8px 22px rgba(0,0,0,.08);
+}
+
+.dumara-ai-home .ai-brand-strip img {
+    display: block;
+    width: 100%;
+    max-width: 155px;
+    height: 62px;
+    object-fit: contain;
+    filter: none;
+    opacity: 1;
+    border-radius: 7px;
+}
+
+.dumara-ai-home .ai-brand-strip span {
+    color: #252525;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+@media (max-width: 650px) {
+    .dumara-ai-home .ai-brand-section {
+        padding: 48px 0;
+    }
+
+    .dumara-ai-home .ai-brand-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .dumara-ai-home .ai-brand-strip a {
+        min-height: 125px;
+        padding: 15px 10px;
+    }
+
+    .dumara-ai-home .ai-brand-strip img {
+        height: 54px;
+    }
+}
+
+/* DUMARA AUTOMATIC DARK MODE */
+@media (prefers-color-scheme: dark) {
+    .dumara-ai-home {
+        color: #f7f7f7;
+        background: #090a0c;
+    }
+
+    .dumara-ai-home .ai-hero {
+        background:
+            radial-gradient(ellipse at 14% 15%, rgba(217,28,28,.13), transparent 36%),
+            linear-gradient(135deg, #08090b 0%, #111519 58%, #08090b 100%);
+    }
+
+    .dumara-ai-home .ai-hero:before {
+        opacity: .12;
+        background-image:
+            linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+    }
+
+    .dumara-ai-home .ai-intro h1,
+    .dumara-ai-home .ai-section-heading h2,
+    .dumara-ai-home .ai-how-layout h2,
+    .dumara-ai-home .ai-brand-heading h2 {
+        color: #ffffff;
+    }
+
+    .dumara-ai-home .ai-intro p,
+    .dumara-ai-home .ai-section-heading p,
+    .dumara-ai-home .ai-how-layout > div > p {
+        color: #a9b0b8;
+    }
+
+    .dumara-ai-home .ai-eyebrow,
+    .dumara-ai-home .ai-section-kicker {
+        color: #f5d77a;
+    }
+
+    .dumara-ai-home .ai-trust-section,
+    .dumara-ai-home .ai-brand-section {
+        background: #0c0f12;
+    }
+
+    .dumara-ai-home .ai-how-section {
+        background: #111519;
+    }
+
+    .dumara-ai-home .ai-trust-card {
+        background: linear-gradient(145deg,#171c21,#111519);
+        border: 1px solid rgba(255,255,255,.08);
+        box-shadow: none;
+    }
+
+    .dumara-ai-home .ai-trust-card h3,
+    .dumara-ai-home .ai-step strong {
+        color: #ffffff;
+    }
+
+    .dumara-ai-home .ai-trust-card p,
+    .dumara-ai-home .ai-step p {
+        color: #9ba5ae;
+    }
+
+    .dumara-ai-home .ai-step {
+        border-bottom-color: rgba(255,255,255,.09);
+    }
+
+    .dumara-ai-home .ai-brand-strip a {
+        background: #111519;
+        border-color: rgba(255,255,255,.09);
+        box-shadow: none;
+    }
+
+    .dumara-ai-home .ai-brand-strip a:hover {
+        background: #191e23;
+        border-color: rgba(212,175,55,.5);
+    }
+
+    .dumara-ai-home .ai-brand-strip span {
+        color: #e5e5e5;
+    }
+
+    .dumara-ai-home .ai-final-cta {
+        background: linear-gradient(100deg,#17140b,#211b0d 55%,#111519);
+        border-top-color: rgba(212,175,55,.2);
+        border-bottom: 0;
+    }
+
+    .dumara-ai-home .ai-final-cta h2 {
+        color: #ffffff;
+    }
+
+    .dumara-ai-home .ai-final-cta p {
+        color: #b5b1a4;
+    }
+}
+
+
+
+/* =========================================================
+   DUMARA HOMEPAGE POLISH — NOVEMBER 2026
+   ========================================================= */
+
+/* Keep the default homepage clean and light. */
+.dumara-ai-home {
+    background: #ffffff !important;
+    color: #202020;
+}
+
+.dumara-ai-home .ai-hero,
+.dumara-ai-home .ai-trust-section,
+.dumara-ai-home .ai-brand-section {
+    background-color: #ffffff;
+}
+
+/* Keep the three proof points together on desktop. */
+.dumara-ai-home .ai-proof-points {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 26px;
+    white-space: nowrap;
+}
+
+.dumara-ai-home .ai-proof-points span {
+    color: #454545;
+    font-size: 12px;
+}
+
+/* Slightly widen the AI workspace without enlarging its contents. */
+.dumara-ai-home .ai-workspace {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Vehicle brand cards: preserve card dimensions and enlarge
+   the logo within the available space. */
+.dumara-ai-home .ai-brand-strip a {
+    min-height: 104px;
+    height: 104px;
+    padding: 10px;
+    gap: 5px;
+    background: #08090b !important;
+    border: 1px solid #252525;
+    border-radius: 12px;
+    justify-content: center;
+}
+
+.dumara-ai-home .ai-brand-strip img {
+    display: block;
+    width: 90%;
+    height: 58px;
+    max-width: 150px;
+    object-fit: contain;
+    object-position: center;
+    filter: none !important;
+    opacity: 1 !important;
+}
+
+.dumara-ai-home .ai-brand-strip span {
+    color: #ffffff !important;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Subtle hover treatment without changing card size. */
+.dumara-ai-home .ai-brand-strip a:hover {
+    border-color: #d4af37;
+    transform: translateY(-2px);
+}
+
+/* Allow sensible wrapping on tablets and phones. */
+@media (max-width: 900px) {
+    .dumara-ai-home .ai-proof-points {
+        flex-wrap: wrap;
+        white-space: normal;
+    }
+
+    .dumara-ai-home .ai-workspace {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 650px) {
+    .dumara-ai-home .ai-proof-points {
+        gap: 10px 16px;
+    }
+
+    .dumara-ai-home .ai-proof-points span {
+        font-size: 11px;
+    }
+
+    .dumara-ai-home .ai-brand-strip a {
+        min-height: 104px;
+        height: 104px;
+    }
+
+    .dumara-ai-home .ai-brand-strip img {
+        height: 56px;
+        width: 90%;
+    }
+}
+
+/* Follow the visitor's device/browser dark-mode preference. */
+@media (prefers-color-scheme: dark) {
+    .dumara-ai-home {
+        background: #0c0f12 !important;
+        color: #f3f3f3;
+    }
+
+    .dumara-ai-home .ai-hero {
+        background:
+            radial-gradient(ellipse at 14% 15%, rgba(212,175,55,.09), transparent 38%),
+            linear-gradient(135deg, #090b0d, #15191d 65%, #090b0d);
+    }
+
+    .dumara-ai-home .ai-trust-section,
+    .dumara-ai-home .ai-brand-section {
+        background: #0c0f12;
+    }
+
+    .dumara-ai-home .ai-how-section {
+        background: #14181c;
+    }
+
+    .dumara-ai-home .ai-intro h1,
+    .dumara-ai-home .ai-section-heading h2,
+    .dumara-ai-home .ai-how-layout h2,
+    .dumara-ai-home .ai-brand-heading h2 {
+        color: #ffffff;
+    }
+
+    .dumara-ai-home .ai-intro > p,
+    .dumara-ai-home .ai-section-heading p,
+    .dumara-ai-home .ai-how-layout > div > p,
+    .dumara-ai-home .ai-proof-points span {
+        color: #c1c7cc;
+    }
+
+    .dumara-ai-home .ai-trust-card {
+        background: #171c21;
+        border-color: rgba(255,255,255,.09);
+    }
+
+    .dumara-ai-home .ai-trust-card h3,
+    .dumara-ai-home .ai-step strong {
+        color: #ffffff;
+    }
+
+    .dumara-ai-home .ai-trust-card p,
+    .dumara-ai-home .ai-step p {
+        color: #aeb7bf;
+    }
+
+    .dumara-ai-home .ai-step {
+        border-bottom-color: rgba(255,255,255,.1);
+    }
+
+    .dumara-ai-home .ai-final-cta {
+        background: linear-gradient(135deg, #17140b, #211b0d 55%, #111519);
+    }
+
+    .dumara-ai-home .ai-final-cta h2 {
+        color: #ffffff;
+    }
+
+    .dumara-ai-home .ai-final-cta p {
+        color: #c1bcae;
+    }
+}
+
+/* KEEP ALL EIGHT VEHICLE BRANDS ON ONE DESKTOP ROW */
+.dumara-ai-home .ai-brand-strip {
+    display: grid !important;
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100%;
+}
+
+.dumara-ai-home .ai-brand-strip a {
+    min-width: 0;
+    width: 100%;
+    padding: 8px 4px;
+}
+
+@media (max-width: 900px) {
+    .dumara-ai-home .ai-brand-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .dumara-ai-home .ai-brand-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* RESTORE ORIGINAL VEHICLE BRAND CARD LAYOUT */
+.dumara-ai-home .ai-brand-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+.dumara-ai-home .ai-brand-strip a {
+    min-height: 104px;
+    height: 104px;
+    padding: 10px;
+}
+
+@media (max-width: 600px) {
+    .dumara-ai-home .ai-brand-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
