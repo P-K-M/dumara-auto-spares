@@ -119,8 +119,6 @@ The following screenshots will document the actual application:
 3. Product details.
 4. Shopping cart.
 5. Checkout.
-6. Customer account interface.
-7. Part request interface.
 
 ## 10. Project Status
 
