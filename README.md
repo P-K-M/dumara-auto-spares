@@ -222,4 +222,10 @@ GitHub: https://github.com/P-K-M
 
 
 
-Website: https://www.dumaraautospares.com
+Website: https://www.dumara.co.ke
+
+## Project Case Study
+
+A detailed breakdown of the Dumara Auto Spares project, including the problem addressed, solution, technical architecture, key features, technologies used, and development contributions.
+
+**[Read the Dumara Auto Spares Project Case Study](docs/DUMARA_CASE_STUDY.md)**
